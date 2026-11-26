@@ -1,0 +1,24 @@
+fastapi>=0.163,<1
+uvicorn[standard]>=0.54,<1
+pydantic>=2.14,<3
+python-dotenv>=1.2,<2
+# LLM 공급자 (LLM_PROVIDER 로 선택, 선택된 것만 import)
+anthropic>=2.9,<3
+google-genai>=3.4,<4
+# 저장소 (STORE_BACKEND=redis 일 때)
+redis>=8.1,<9
+# zoneinfo 타임존 데이터 (slim 이미지에는 OS 타임존 DB가 없음)
+tzdata
+# 사건 카탈로그 읽기 (CASE_STORE=postgres 일 때 — 배치 서비스가 공개한 뷰만)
+asyncpg>=0.30,<1
+# 배치 서비스가 S3 에 둔 미디어 읽기 (MEDIA_S3_BUCKET 일 때)
+boto3>=1.35,<2
+# 사건 계약 패키지(makgan-case-contract)는 Dockerfile 이 저장소의 contracts/ 에서 설치 (개발: requirements-dev.txt)
+# 운영 지표 (GET /metrics — Prometheus)
+prometheus-client>=0.21,<1
+# 플레이어 계정 — 인증 서비스가 발급한 접근 토큰(JWT) 검증 · 랭크 서비스 호출
+PyJWT>=2.10,<3
+httpx>=0.28,<1
+# 자동 홍보 (app/promo) — 영상 업로드(multipart) · 스레드 토큰 암호화 저장. 두 패키지 모두 requirements.lock 에 고정돼 있다
+python-multipart>=0.0.20,<1
+cryptography>=46,<51

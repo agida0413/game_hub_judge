@@ -1,0 +1,127 @@
+/* 최후의 변론 개편 — 사건 목록(해결하면 다음 사건) · 현장(내 편 증거만 · 자물쇠) · 하루 AI 재판 칩
+   (reports/judge_revamp_proposal.html · 스위치 judgeFlags.js) — 360px 에서 글자 14px 이상 · 누르는 곳 44px 이상 */
+
+/* ------------------------------------------------------------------ 하루 AI 재판 */
+.aiq { display: grid; gap: 6px; justify-items: start; }
+.aiq-chip {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px;
+  border: 1px solid var(--line-2); border-radius: 999px; background: var(--panel-2); color: var(--brass-2);
+  font-size: 14px; font-weight: 700;
+}
+.aiq-chip.empty { color: var(--sub); border-style: dashed; }
+.aiq-more { font-size: 14px; color: var(--sub); line-height: 1.5; max-width: 560px; }
+.aiq-more p { margin: 0 0 6px; }
+.aiq-line { margin-top: 10px; font-size: 14px; color: var(--sub); line-height: 1.5; }
+.aiq-line p { margin: 0; display: flex; gap: 6px; align-items: flex-start; }
+.aiq-line p svg { flex: none; margin-top: 2px; color: var(--brass); }
+.aiq-line.empty p { color: var(--text); }
+.opchat { display: grid; gap: 8px; margin-top: 8px; font-size: 14px; color: var(--text); }
+.opchat-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 16px;
+  border: 1px solid var(--brass); border-radius: var(--radius); color: var(--brass-2); background: var(--brass-soft);
+  text-decoration: none; font-size: 15px; justify-self: start;
+}
+.opchat-btn:hover { background: rgba(201, 162, 94, 0.2); }
+
+/* ------------------------------------------------------------------ 사건 목록 — 진행 · 다음 사건 · 잠금 */
+.rev-top { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 12px; }
+.rev-progress { flex: 1 1 220px; min-width: 0; display: grid; gap: 6px; }
+.rev-progress-line { display: flex; gap: 10px; align-items: baseline; font-size: 15px; color: var(--sub); }
+.rev-progress-line b { font-family: var(--serif); font-size: 18px; color: var(--brass-2); }
+.rev-progress-line .rev-stars { display: inline-flex; gap: 4px; align-items: center; color: var(--brass-2); }
+.rev-bar { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.rev-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--brass), var(--brass-2)); }
+.rev-sound {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px;
+  border: 1px solid var(--line-2); border-radius: 999px; background: transparent; color: var(--sub); font-size: 14px; font-weight: 700;
+}
+.rev-sound.on { color: var(--jade); border-color: var(--jade); }
+.rev-preview {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+  margin: 0 0 12px; padding: 8px 12px; border: 1px dashed var(--brass); border-radius: var(--radius);
+  color: var(--brass-2); font-size: 14px;
+}
+.rev-preview button { min-height: 44px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--panel-2); color: var(--text); font-size: 14px; }
+
+.ledger-row.rev-next { box-shadow: inset 0 0 0 2px var(--brass); background: linear-gradient(90deg, rgba(201, 162, 94, 0.18), rgba(201, 162, 94, 0.04)); }
+.rev-next-tag {
+  display: inline-flex; align-items: center; gap: 4px; margin-left: 6px; padding: 2px 8px; border-radius: 3px;
+  background: var(--brass); color: #1a140e; font-size: 12px; font-weight: 800; font-style: normal; letter-spacing: 0.04em; vertical-align: 1px;
+}
+.ledger-row.rev-locked { opacity: 0.55; }
+.ledger-row.rev-locked .ledger-name small { color: var(--sub); }
+.rev-lock-ico { display: inline-flex; vertical-align: -3px; margin-right: 4px; color: var(--sub); }
+.rev-row-status { display: grid; justify-items: center; gap: 4px; }
+.rev-row-stars { display: inline-flex; gap: 2px; color: var(--brass-2); }
+.rev-row-stars .off { color: var(--line-2); }
+.rev-solved { font-size: 13px; font-weight: 800; color: var(--jade); letter-spacing: 0.06em; }
+.rev-line-ico { display: inline-flex; vertical-align: -3px; }
+
+/* 잠긴 사건 표지 */
+.rev-lock-notice {
+  display: grid; gap: 6px; padding: 12px 14px; border: 1px solid var(--ink-sub); border-radius: var(--radius);
+  background: rgba(43, 33, 24, 0.06); color: var(--ink); font-size: 15px; text-align: left; width: 100%;
+}
+.rev-lock-notice b { font-family: var(--serif); }
+.rev-lock-notice small { color: var(--ink-sub); font-size: 14px; }
+.rev-lock-head { display: flex; gap: 8px; align-items: center; }
+.rev-record { display: inline-flex; gap: 6px; align-items: center; font-size: 14px; color: var(--ink-sub); margin: 0 0 8px; }
+
+/* ------------------------------------------------------------------ 현장 — 자물쇠 · 내 편 증거 */
+.lock-pin {
+  position: absolute; transform: translate(-50%, -50%); width: 44px; height: 44px; border-radius: 50%;
+  display: grid; place-items: center; border: 2px solid rgba(231, 203, 145, 0.9); background: rgba(20, 15, 11, 0.78);
+  color: var(--brass-2); box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.35), 0 4px 14px rgba(0, 0, 0, 0.5); z-index: 3; padding: 0;
+}
+.lock-pin.seen { border-color: var(--line-2); color: var(--sub); }
+.sim-tab-lock { display: inline-flex; align-items: center; gap: 2px; margin-left: 4px; font-size: 13px; font-style: normal; color: var(--sub); }
+.lock-card { max-width: 420px; }
+.lock-card .lock-card-name { font-family: var(--serif); font-size: 20px; margin: 4px 0 2px; }
+.lock-card .lock-card-sub { color: var(--sub); font-size: 15px; margin: 0 0 10px; }
+.lock-aide { display: grid; gap: 4px; padding: 10px 12px; border-left: 3px solid var(--brass); background: var(--brass-soft); font-size: 15px; line-height: 1.55; margin: 0 0 12px; }
+.lock-aide b { color: var(--brass-2); font-size: 14px; }
+.side-locked { margin-top: 14px; }
+.side-locked h4 { display: flex; gap: 6px; align-items: center; }
+.side-locked ul { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 6px; }
+.side-locked li { display: flex; gap: 8px; align-items: center; min-height: 44px; padding: 0 12px; border: 1px dashed var(--line-2); border-radius: var(--radius); color: var(--sub); font-size: 15px; }
+.side-court-line { display: flex; gap: 6px; align-items: center; font-size: 15px; color: var(--brass-2); margin: 6px 0 0; }
+.side-rules .now-task small, .side-rules .sim-tabs em, .side-rules .scene-foot .small { font-size: 14px; }
+.side-rules .sim-tabs .sim-tab-no { font-size: 14px; }
+.lock-card .label { font-size: 14px; }
+.lock-aide span { font-size: 15px; }
+
+/* ------------------------------------------------------------------ 개선 5 — 360px 가독성 (화면 스위치 readable · 사건 목록 · 현장)
+   글자 14px 이상 · 누르는 곳 44px 이상. 스위치가 꺼지면 이 클래스가 붙지 않아 지금 화면 그대로 */
+@media (max-width: 640px) {
+  .rev-readable small, .rev-readable .small { font-size: 14px; }
+  .docket.rev-readable .ledger-no, .rev-readable .ledger-name small, .rev-readable .new-tag, .rev-readable .popular-tag,
+  .rev-readable .ledger-date, .rev-readable .ledger-status .faint { font-size: 14px; }
+  .rev-readable .sheet-table, .rev-readable .sheet-table th, .rev-readable .sheet-table td, .rev-readable .ink-sub, .rev-readable .sign-in,
+  .rev-readable .difficulty, .rev-readable .side-label, .rev-readable .diff-text, .rev-readable .tone-badge, .rev-readable .sheet-kind,
+  .rev-readable .win-rate, .rev-readable .wr { font-size: 14px; }
+  .rev-readable .modal-close, .rev-readable .icon-btn, .rev-readable .zoom-btn { min-width: 44px; min-height: 44px; }
+  .inquiry.rev-readable .record-no, .rev-readable .cli-open, .rev-readable .inq-go, .rev-readable .sim-tabs b, .rev-readable .sim-tabs .sim-tab-no,
+  .rev-readable .sim-tabs em, .rev-readable .now-task-tag, .rev-readable .tool-btn b, .rev-readable .tool-btn small, .rev-readable .scene-say small,
+  .rev-readable .sim-clock-label, .rev-readable .sim-found { font-size: 14px; }
+  .rev-readable .clue-pin, .rev-readable .sus-pin { width: 44px; height: 44px; margin: -22px 0 0 -22px; }
+}
+.rev-solved, .rev-next-tag { font-size: 14px; }
+.cover-sheet .rev-lock-notice small { font-size: 14px; }
+@media (max-width: 640px) {
+  .inquiry.simple.rev-readable .inq-title .record-no { font-size: 14px; }
+  .inquiry.simple.rev-readable .sim-actionbar .inq-go { font-size: 15px; }
+  .rev-readable .page-title .label, .rev-readable .home-nav-btn span, .rev-readable .sheet-lock-badge,
+  .rev-readable .sheet-tagline { font-size: 14px; }
+  .docket.rev-readable .seg-tabs button { min-height: 44px; }
+  .docket.rev-readable .ledger-pager .pg-btn { min-width: 44px; height: 44px; }
+}
+@media (max-width: 640px) {
+  .docket.rev-readable .resume-card small, .docket.rev-readable .resume-left, .docket.rev-readable .resume-go,
+  .docket.rev-readable .resume-drop, .docket.rev-readable .page-fab small { font-size: 14px; }
+  .docket.rev-readable .resume-drop { min-width: 44px; min-height: 44px; }
+}
+
+/* 사건 목록을 못 받았을 때 — 빈 목록 대신 한 줄 + 다시 불러오기 (2026-11-25 전체 시험) */
+.ledger-fail { display: grid; justify-items: start; gap: 10px; }
+.ledger-fail p { margin: 0; font-size: 15px; }
+.ledger-fail .btn { min-height: 44px; gap: 6px; }

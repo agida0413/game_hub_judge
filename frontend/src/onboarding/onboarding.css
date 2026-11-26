@@ -1,0 +1,38 @@
+/* 공통 튜토리얼 — 대상만 밝게, 주변은 어둡게. 규칙은 .onb 아래에만 */
+.onb { position: fixed; inset: 0; z-index: 9000; pointer-events: none; font-family: inherit; }
+.onb-dim { position: fixed; background: rgba(0, 0, 0, 0.72); pointer-events: auto; transition: all 0.18s ease; }
+.onb-dim.onb-full { inset: 0; }
+.onb-ring { position: fixed; border-radius: 12px; box-shadow: 0 0 0 2px #ffd28a, 0 0 22px 4px rgba(255, 210, 138, 0.55);
+  pointer-events: none; animation: onb-pulse 1.4s ease-in-out infinite; transition: all 0.18s ease; }
+@keyframes onb-pulse { 50% { box-shadow: 0 0 0 3px #ffd28a, 0 0 34px 8px rgba(255, 210, 138, 0.35); } }
+
+.onb-skip { position: fixed; top: calc(10px + env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right)); pointer-events: auto; min-height: 44px; padding: 8px 14px;
+  border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.35); background: rgba(0, 0, 0, 0.55); color: #fff; font-size: 14px; font-weight: 700; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 2px; }
+
+/* 건너뛰기 · 말풍선 — 가로로 든 아이폰의 노치 · 둥근 모서리 밑으로 들어가지 않게 양옆 안전 영역을 띄운다 (11/25 전체 시험) */
+.onb-tip { position: fixed; left: max(16px, env(safe-area-inset-left)); right: max(16px, env(safe-area-inset-right)); max-width: 420px; margin: 0 auto; pointer-events: auto; display: grid; gap: 8px; padding: 14px 16px;
+  border-radius: 16px; background: #fffaf0; color: #1c140d; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45); animation: onb-in 0.25s ease both; }
+.onb-tip.center { top: 50%; transform: translateY(-50%); }
+@keyframes onb-in { from { opacity: 0; transform: translateY(6px); } }
+.onb-tip.center { animation: none; }
+.onb-tip strong { font-size: 17px; line-height: 1.35; }
+.onb-tip p { margin: 0; font-size: 14px; line-height: 1.55; color: #4a3d2c; }
+.onb-prog { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 15px; font-weight: 800; color: #7a5a22; letter-spacing: 0.04em; font-variant-numeric: tabular-nums; }   /* 진행 표시 '1 / 3' — 11px 는 작아 읽기 힘들었다 (2026-11-23 사용자) */
+.onb-prog i { display: flex; gap: 4px; }
+.onb-prog b { width: 20px; height: 4px; border-radius: 2px; background: rgba(0, 0, 0, 0.15); }
+.onb-prog b.on { background: #c9a25e; }
+.onb-next { justify-self: end; min-height: 44px; padding: 10px 18px; border-radius: 12px; border: 0; background: #1c140d; color: #fffaf0; font-weight: 800; font-size: 15px; cursor: pointer; }
+.onb-hint { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 700; color: #9a6a12; }
+
+/* 어두운 게임용 말풍선 */
+.onb-dark .onb-tip { background: #101820; color: #e6f1f4; border: 1px solid rgba(92, 225, 230, 0.45); }
+.onb-dark .onb-tip p { color: #b9cdd3; }
+.onb-dark .onb-prog { color: #5ce1e6; }
+.onb-dark .onb-prog b { background: rgba(255, 255, 255, 0.15); }
+.onb-dark .onb-prog b.on { background: #5ce1e6; }
+.onb-dark .onb-next { background: #5ce1e6; color: #04181b; }
+.onb-dark .onb-hint { color: #5ce1e6; }
+
+@media (prefers-reduced-motion: reduce) { .onb-ring, .onb-tip, .onb-dim { animation: none; transition: none; } }
+[data-reduce-motion='true'] .onb-ring, [data-reduce-motion='true'] .onb-tip, [data-reduce-motion='true'] .onb-dim { animation: none; transition: none; }

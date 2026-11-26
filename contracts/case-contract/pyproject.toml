@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "makgan-case-contract"
+version = "1.0.0"
+description = "AI 판사 — 서비스 간 사건 계약 (사건 모델 · 검증 · 카탈로그 뷰 · 이벤트 · 기준 사건)"
+requires-python = ">=3.11"
+dependencies = ["pydantic>=2.14,<3"]
+
+[tool.setuptools.packages.find]
+include = ["makgan_contract*"]
+
+[tool.setuptools.package-data]
+"makgan_contract.seeds" = ["cases/*.json", "examples/*.json", "*.json"]

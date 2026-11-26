@@ -1,0 +1,27 @@
+{
+  "id": "judge",
+  "title": "최후의 변론",
+  "en": "FINAL ARGUMENT",
+  "short": "증거로 AI 재판장을 설득하라",
+  "tagline": "현장을 조사하고, 증인을 추궁하고, AI 재판장을 설득하는 법정 추리 게임",
+  "share": "증거로 AI 재판장을 설득하라 — 현장을 조사하고 증인을 추궁하는 법정 추리 게임",
+  "about": [
+    "사건 현장을 조사하고 증인을 추궁해 모은 증거로 AI 재판장을 설득하는 법정 추리 게임입니다.",
+    "증거 카드를 골라 변론을 세우면 AI 재판장이 판결을 내립니다.",
+    "사건 하나는 10~15분.",
+    "로그인 없이 휴대폰 브라우저에서 바로 할 수 있어요."
+  ],
+  "status": "live",
+  "time": "10~15분",
+  "categories": ["추리", "법정"],
+  "color": "#c9a25e",
+  "background": "#0d0a08",
+  "images": {
+    "card": "/judge/title-bg.jpg",
+    "share": "/judge/og.jpg",
+    "icon": "/judge/icon-192.png",
+    "icon512": "/judge/icon-512.png"
+  },
+  "hash": "/archive",
+  "standalone": true
+}

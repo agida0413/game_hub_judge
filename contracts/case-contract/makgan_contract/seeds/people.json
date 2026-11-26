@@ -1,0 +1,1181 @@
+[
+  {
+    "id": "p-univ-m",
+    "gender": "male",
+    "age": 22,
+    "occupation": "대학생",
+    "tags": [
+      "대학생",
+      "자취생",
+      "룸메이트",
+      "알바생"
+    ],
+    "appearance": "A Korean 22-year-old man: short messy black hair, slightly sleepy eyes, wearing a gray hoodie.",
+    "portrait": {
+      "tone": "#e0b896",
+      "accessory": "none",
+      "hair": "messy",
+      "hairColor": "#1b1b1b",
+      "shirt": "#6b7280"
+    },
+    "sprites": {
+      "neutral": "/api/media/ded3dc57018aac2869871211",
+      "shaken": "/api/media/4d6a2d6346bc02e313afaf92",
+      "surprised": "/api/media/984ce5e987a7bf840c473851"
+    }
+  },
+  {
+    "id": "p-univ-f",
+    "gender": "female",
+    "age": 21,
+    "occupation": "대학생",
+    "tags": [
+      "대학생",
+      "자취생",
+      "룸메이트",
+      "동아리 회원"
+    ],
+    "appearance": "A Korean 21-year-old woman: long straight dark brown hair, bright friendly face, wearing a cream knit cardigan over a white tee.",
+    "portrait": {
+      "tone": "#ecc6a6",
+      "accessory": "none",
+      "hair": "long",
+      "hairColor": "#3b2a20",
+      "shirt": "#e8dcc4"
+    },
+    "sprites": {
+      "neutral": "/api/media/308e7ed8cb94641c113af953",
+      "shaken": "/api/media/431e479be0e8ee6adfb2becb",
+      "surprised": "/api/media/f300b0b4bb791576d890e081"
+    }
+  },
+  {
+    "id": "p-grad-m",
+    "gender": "male",
+    "age": 27,
+    "occupation": "대학원생",
+    "tags": [
+      "대학원생",
+      "연구원",
+      "조교"
+    ],
+    "appearance": "A Korean 27-year-old man: short neat hair, round black glasses, tired eyes, wearing a navy plaid flannel shirt.",
+    "portrait": {
+      "tone": "#e0b896",
+      "accessory": "glasses",
+      "hair": "short",
+      "hairColor": "#1b1b1b",
+      "shirt": "#334a6b"
+    },
+    "sprites": {
+      "neutral": "/api/media/8e2badf46feb41e0da57e5ef",
+      "shaken": "/api/media/dae365f16c72719bea8397f9",
+      "surprised": "/api/media/c4f48bf4f5783eee9ef970ed"
+    }
+  },
+  {
+    "id": "p-office-f",
+    "gender": "female",
+    "age": 26,
+    "occupation": "신입 회사원",
+    "tags": [
+      "회사원",
+      "사원",
+      "직장인",
+      "인턴"
+    ],
+    "appearance": "A Korean 26-year-old woman: dark hair tied in a neat low ponytail, light makeup, wearing a pale blue blouse.",
+    "portrait": {
+      "tone": "#ecc6a6",
+      "accessory": "none",
+      "hair": "ponytail",
+      "hairColor": "#22180f",
+      "shirt": "#b9cde3"
+    },
+    "sprites": {
+      "neutral": "/api/media/841538fbc4d34268adc9fafc",
+      "shaken": "/api/media/f360d9e6f91d29a0166428b2",
+      "surprised": "/api/media/7131daf9bdb82d1d957a408e"
+    }
+  },
+  {
+    "id": "p-office-m",
+    "gender": "male",
+    "age": 29,
+    "occupation": "회사원",
+    "tags": [
+      "회사원",
+      "대리",
+      "직장인",
+      "이웃"
+    ],
+    "appearance": "A Korean 29-year-old man: short side-parted hair, clean-shaven, wearing a white dress shirt with a loosened navy tie.",
+    "portrait": {
+      "tone": "#e0b896",
+      "accessory": "tie",
+      "hair": "short",
+      "hairColor": "#1b1b1b",
+      "shirt": "#f1f1f1"
+    },
+    "sprites": {
+      "neutral": "/api/media/79103776509cb3ff6704df39",
+      "shaken": "/api/media/04a3f1692570602abfd843b3",
+      "surprised": "/api/media/0a8b752a3ffd9a720c1424d0"
+    }
+  },
+  {
+    "id": "p-dev-m",
+    "gender": "male",
+    "age": 31,
+    "occupation": "개발자",
+    "tags": [
+      "개발자",
+      "엔지니어",
+      "프로그래머",
+      "스타트업 직원"
+    ],
+    "appearance": "A Korean 31-year-old man: slightly long fluffy hair, thin metal glasses, light stubble, wearing a charcoal zip-up hoodie.",
+    "portrait": {
+      "tone": "#e0b896",
+      "accessory": "glasses",
+      "hair": "messy",
+      "hairColor": "#231a14",
+      "shirt": "#3b3f46"
+    },
+    "sprites": {
+      "neutral": "/api/media/bf316e7e0d961dbf2e62405d",
+      "shaken": "/api/media/7e6243fe614b3200a8b07d38",
+      "surprised": "/api/media/ac172a7f3aba6daf3ecda58a"
+    }
+  },
+  {
+    "id": "p-artist-f",
+    "gender": "female",
+    "age": 28,
+    "occupation": "웹툰 작가",
+    "tags": [
+      "웹툰 작가",
+      "디자이너",
+      "프리랜서",
+      "일러스트레이터"
+    ],
+    "appearance": "A Korean 28-year-old woman: short black bob with bangs, slightly tired eyes, wearing an oversized beige sweater.",
+    "portrait": {
+      "tone": "#ecc6a6",
+      "accessory": "none",
+      "hair": "bob",
+      "hairColor": "#141414",
+      "shirt": "#d9c7a7"
+    },
+    "sprites": {
+      "neutral": "/api/media/f8f334a8267e0d3e8a664de2",
+      "shaken": "/api/media/ff56a545e86b6eb2741fc3ff",
+      "surprised": "/api/media/dc7504829755b3933b389110"
+    }
+  },
+  {
+    "id": "p-rider-m",
+    "gender": "male",
+    "age": 25,
+    "occupation": "배달 기사",
+    "tags": [
+      "배달 기사",
+      "라이더",
+      "퀵서비스"
+    ],
+    "appearance": "A Korean 25-year-old man: short buzzed hair, tanned skin, wearing a plain black windbreaker jacket.",
+    "portrait": {
+      "tone": "#c99a72",
+      "accessory": "none",
+      "hair": "short",
+      "hairColor": "#111111",
+      "shirt": "#1f2328"
+    },
+    "sprites": {
+      "neutral": "/api/media/6b12dd6e40c30195da129fa7",
+      "shaken": "/api/media/d9a7c0b9e4d6c32542ca762e",
+      "surprised": "/api/media/6ecf56b68e3b84e49fdd2511"
+    }
+  },
+  {
+    "id": "p-store-f",
+    "gender": "female",
+    "age": 23,
+    "occupation": "편의점 아르바이트",
+    "tags": [
+      "알바생",
+      "편의점 직원",
+      "점원",
+      "캐셔"
+    ],
+    "appearance": "A Korean 23-year-old woman: hair in a messy bun, friendly round face, wearing a plain green work vest over a white long-sleeve shirt.",
+    "portrait": {
+      "tone": "#ecc6a6",
+      "accessory": "none",
+      "hair": "bun",
+      "hairColor": "#2b1e16",
+      "shirt": "#3f7a52"
+    },
+    "sprites": {
+      "neutral": "/api/media/1cf6e613c957349f1b809d25",
+      "shaken": "/api/media/2432372d708c859122fa608c",
+      "surprised": "/api/media/93d7e493da8583565d24843a"
+    }
+  },
+  {
+    "id": "p-barista-m",
+    "gender": "male",
+    "age": 24,
+    "occupation": "바리스타",
+    "tags": [
+      "바리스타",
+      "카페 직원",
+      "알바생"
+    ],
+    "appearance": "A Korean 24-year-old man: neat wavy hair, gentle face, wearing a black apron over a white shirt.",
+    "portrait": {
+      "tone": "#e0b896",
+      "accessory": "none",
+      "hair": "wavy",
+      "hairColor": "#2a1d15",
+      "shirt": "#1d1d1d"
+    },
+    "sprites": {
+      "neutral": "/api/media/6b458c87d4fc6c48873831ab",
+      "shaken": "/api/media/83f1e196ae27bac2565f7fe5",
+      "surprised": "/api/media/14f51e102a4311b5527ee359"
+    }
+  },
+  {
+    "id": "p-music-f",
+    "gender": "female",
+    "age": 24,
+    "occupation": "음대생",
+    "tags": [
+      "음대생",
+      "피아니스트",
+      "학생",
+      "음악 강사"
+    ],
+    "appearance": "A Korean 24-year-old woman: long wavy dark hair, elegant calm face, wearing a soft lavender knit top.",
+    "portrait": {
+      "tone": "#ecc6a6",
+      "accessory": "none",
+      "hair": "wavy",
+      "hairColor": "#1f1612",
+      "shirt": "#b9a7d6"
+    },
+    "sprites": {
+      "neutral": "/api/media/77cdb0ee836ad551e625b927",
+      "shaken": "/api/media/e7fd715bdca3899650521e63",
+      "surprised": "/api/media/ed7ace13222641e9748925f0"
+    }
+  },
+  {
+    "id": "p-jobless-m",
+    "gender": "male",
+    "age": 20,
+    "occupation": "취업 준비생",
+    "tags": [
+      "취준생",
+      "백수",
+      "게이머",
+      "재수생"
+    ],
+    "appearance": "A Korean 20-year-old man: uncombed hair, slightly pale, wearing a navy tracksuit jacket.",
+    "portrait": {
+      "tone": "#e0b896",
+      "accessory": "none",
+      "hair": "messy",
+      "hairColor": "#151515",
+      "shirt": "#26324a"
+    },
+    "sprites": {
+      "neutral": "/api/media/dd811f94bfd02524c8cea193",
+      "shaken": "/api/media/7e6787073d7c0eb96af51dc7",
+      "surprised": "/api/media/2920b73d99a17d9521c6830c"
+    }
+  },
+  {
+    "id": "p-repeat-f",
+    "gender": "female",
+    "age": 19,
+    "occupation": "재수생",
+    "tags": [
+      "재수생",
+      "수험생",
+      "학생"
+    ],
+    "appearance": "A Korean 19-year-old teenage girl: straight shoulder-length hair, black square glasses, wearing a gray zip hoodie.",
+    "portrait": {
+      "tone": "#ecc6a6",
+      "accessory": "glasses",
+      "hair": "bob",
+      "hairColor": "#161616",
+      "shirt": "#8a8f98"
+    },
+    "sprites": {
+      "neutral": "/api/media/4fd51fcff7ad216ce2ee21d6",
+      "shaken": "/api/media/be60ee66b49d5f8cd2dcdc6b",
+      "surprised": "/api/media/66cd07ee58d7b701000f0c36"
+    }
+  },
+  {
+    "id": "p-nurse-f",
+    "gender": "female",
+    "age": 34,
+    "occupation": "간호사",
+    "tags": [
+      "간호사",
+      "의료진",
+      "야간 근무자"
+    ],
+    "appearance": "A Korean 34-year-old woman: hair pulled back neatly, calm attentive eyes, wearing navy medical scrubs.",
+    "portrait": {
+      "tone": "#ecc6a6",
+      "accessory": "none",
+      "hair": "ponytail",
+      "hairColor": "#24190f",
+      "shirt": "#2c3e66"
+    },
+    "sprites": {
+      "neutral": "/api/media/0017e951f5344cb71f0251cc",
+      "shaken": "/api/media/362f1bbe864cccae8f2f263e",
+      "surprised": "/api/media/84579706cb4fad43f4445fb2"
+    }
+  },
+  {
+    "id": "p-chef-m",
+    "gender": "male",
+    "age": 38,
+    "occupation": "식당 사장",
+    "tags": [
+      "식당 사장",
+      "요리사",
+      "자영업자",
+      "가게 주인"
+    ],
+    "appearance": "A Korean 38-year-old man: short cropped hair, sturdy build, wearing a white chef jacket.",
+    "portrait": {
+      "tone": "#e0b896",
+      "accessory": "none",
+      "hair": "short",
+      "hairColor": "#121212",
+      "shirt": "#f4f4f4"
+    },
+    "sprites": {
+      "neutral": "/api/media/21178965aee5c81984414d6f",
+      "shaken": "/api/media/ce7219e5e4c9a09c396da305",
+      "surprised": "/api/media/d8243fdc378ea676f18d6217"
+    }
+  },
+  {
+    "id": "p-chicken-f",
+    "gender": "female",
+    "age": 42,
+    "occupation": "치킨집 사장",
+    "tags": [
+      "치킨집 사장",
+      "자영업자",
+      "가게 주인",
+      "상인"
+    ],
+    "appearance": "A Korean 42-year-old woman: short permed hair, warm but tired face, wearing a red apron over a gray tee.",
+    "portrait": {
+      "tone": "#ecc6a6",
+      "accessory": "none",
+      "hair": "curly",
+      "hairColor": "#2a1c12",
+      "shirt": "#a83232"
+    },
+    "sprites": {
+      "neutral": "/api/media/ccfa074d0a0800a26946017f",
+      "shaken": "/api/media/2cc14a116c6bb57326e88846",
+      "surprised": "/api/media/addcc91b89e7527380c66196"
+    }
+  },
+  {
+    "id": "p-teacher-f",
+    "gender": "female",
+    "age": 39,
+    "occupation": "교사",
+    "tags": [
+      "교사",
+      "선생님",
+      "학원 강사",
+      "학부모"
+    ],
+    "appearance": "A Korean 39-year-old woman: shoulder-length hair, thin gold-rim glasses, kind face, wearing a beige cardigan.",
+    "portrait": {
+      "tone": "#ecc6a6",
+      "accessory": "glasses",
+      "hair": "bob",
+      "hairColor": "#2e2018",
+      "shirt": "#cdb894"
+    },
+    "sprites": {
+      "neutral": "/api/media/40ce05053cd3321f520dc8af",
+      "shaken": "/api/media/caf8a88e59a1230a5e03f1c2",
+      "surprised": "/api/media/804f4edcb4406bc47c0bd671"
+    }
+  },
+  {
+    "id": "p-sales-m",
+    "gender": "male",
+    "age": 42,
+    "occupation": "영업사원",
+    "tags": [
+      "영업사원",
+      "과장",
+      "직장인",
+      "아빠"
+    ],
+    "appearance": "A Korean 42-year-old man: slicked-back hair, confident smile lines, wearing a gray suit and blue tie.",
+    "portrait": {
+      "tone": "#e0b896",
+      "accessory": "tie",
+      "hair": "short",
+      "hairColor": "#151515",
+      "shirt": "#5b6270"
+    },
+    "sprites": {
+      "neutral": "/api/media/407486be809ee777cc7dc6b6",
+      "shaken": "/api/media/ef522851ecfd19a3cd53dfca",
+      "surprised": "/api/media/49650b31579d555aab753a7c"
+    }
+  },
+  {
+    "id": "p-mom-f",
+    "gender": "female",
+    "age": 37,
+    "occupation": "주부",
+    "tags": [
+      "주부",
+      "학부모",
+      "엄마",
+      "이웃"
+    ],
+    "appearance": "A Korean 37-year-old woman: medium wavy hair, gentle face, wearing a soft pink knit sweater.",
+    "portrait": {
+      "tone": "#ecc6a6",
+      "accessory": "none",
+      "hair": "wavy",
+      "hairColor": "#2c1e14",
+      "shirt": "#e3b5b8"
+    },
+    "sprites": {
+      "neutral": "/api/media/4649ebd22a182c5f57b33d00",
+      "shaken": "/api/media/15adf3c7ceba1406fc845174",
+      "surprised": "/api/media/70873df8e4440fb27c362765"
+    }
+  },
+  {
+    "id": "p-trainer-m",
+    "gender": "male",
+    "age": 33,
+    "occupation": "헬스 트레이너",
+    "tags": [
+      "트레이너",
+      "운동 강사",
+      "체육관 관장"
+    ],
+    "appearance": "A Korean 33-year-old man: very short hair, athletic build, wearing a fitted plain black sports t-shirt.",
+    "portrait": {
+      "tone": "#e0b896",
+      "accessory": "none",
+      "hair": "short",
+      "hairColor": "#0f0f0f",
+      "shirt": "#151515"
+    },
+    "sprites": {
+      "neutral": "/api/media/1b0e96508a597f2c17720eab",
+      "shaken": "/api/media/fe2c84149f39b38047d025ee",
+      "surprised": "/api/media/7713ca2b0286a7e1d68162ef"
+    }
+  },
+  {
+    "id": "p-research-f",
+    "gender": "female",
+    "age": 35,
+    "occupation": "연구원",
+    "tags": [
+      "연구원",
+      "엔지니어",
+      "회사원",
+      "연구소 직원"
+    ],
+    "appearance": "A Korean 35-year-old woman: short pixie haircut, sharp intelligent eyes, wearing a white lab coat over a dark turtleneck.",
+    "portrait": {
+      "tone": "#ecc6a6",
+      "accessory": "none",
+      "hair": "short",
+      "hairColor": "#1a1a1a",
+      "shirt": "#ededed"
+    },
+    "sprites": {
+      "neutral": "/api/media/9ace8dbbbea19424630590a4",
+      "shaken": "/api/media/9b7bdd6813f4a6c9728a6217",
+      "surprised": "/api/media/0edb09d5c0359d0422dad3dd"
+    }
+  },
+  {
+    "id": "p-mechanic-m",
+    "gender": "male",
+    "age": 36,
+    "occupation": "정비사",
+    "tags": [
+      "정비사",
+      "수리 기사",
+      "기술자",
+      "설치 기사"
+    ],
+    "appearance": "A Korean 36-year-old man: short hair, light stubble, wearing a plain dark blue work coverall.",
+    "portrait": {
+      "tone": "#e0b896",
+      "accessory": "none",
+      "hair": "short",
+      "hairColor": "#161616",
+      "shirt": "#24406b"
+    },
+    "sprites": {
+      "neutral": "/api/media/21f3743cce81388fb4670526",
+      "shaken": "/api/media/0f5d562329cf1b57c2f485ba",
+      "surprised": "/api/media/646962504318f7338c7cf91a"
+    }
+  },
+  {
+    "id": "p-doctor-m",
+    "gender": "male",
+    "age": 44,
+    "occupation": "의사",
+    "tags": [
+      "의사",
+      "원장",
+      "전문가 증인"
+    ],
+    "appearance": "A Korean 44-year-old man: neatly combed hair with a few gray strands, rimless glasses, wearing a white doctor coat over a light blue shirt.",
+    "portrait": {
+      "tone": "#e0b896",
+      "accessory": "glasses",
+      "hair": "short",
+      "hairColor": "#3a3a3a",
+      "shirt": "#f2f2f2"
+    },
+    "sprites": {
+      "neutral": "/api/media/e685d4b45b2417c473fa3df3",
+      "shaken": "/api/media/d643b221fd270c72a2a0844b",
+      "surprised": "/api/media/d2579ed38f789ca1017ead47"
+    }
+  },
+  {
+    "id": "p-manager-m",
+    "gender": "male",
+    "age": 47,
+    "occupation": "본부장",
+    "tags": [
+      "본부장",
+      "팀장",
+      "회사 임원",
+      "상사"
+    ],
+    "appearance": "A Korean 47-year-old man: graying temples, stern face, dark-rim glasses, wearing a navy suit.",
+    "portrait": {
+      "tone": "#e0b896",
+      "accessory": "glasses",
+      "hair": "short",
+      "hairColor": "#4a4a4a",
+      "shirt": "#1f2a44"
+    },
+    "sprites": {
+      "neutral": "/api/media/0116df75ee31ba77491d7dc9",
+      "shaken": "/api/media/dd146ae6db8ddf011dff863d",
+      "surprised": "/api/media/d59d47a59b5779a70730cd3d"
+    }
+  },
+  {
+    "id": "p-cpa-f",
+    "gender": "female",
+    "age": 41,
+    "occupation": "회계사",
+    "tags": [
+      "회계사",
+      "전문직",
+      "관리인",
+      "총무"
+    ],
+    "appearance": "A Korean 41-year-old woman: sleek chin-length hair, composed expression, wearing a black blazer over a white blouse.",
+    "portrait": {
+      "tone": "#ecc6a6",
+      "accessory": "none",
+      "hair": "bob",
+      "hairColor": "#121212",
+      "shirt": "#202020"
+    },
+    "sprites": {
+      "neutral": "/api/media/01c412f5030ee41739b7f670",
+      "surprised": "/api/media/edcc445904b8aff4f191160c",
+      "shaken": "/api/media/fd78ca684e6e2bdbc5a4bea0"
+    }
+  },
+  {
+    "id": "p-realtor-m",
+    "gender": "male",
+    "age": 49,
+    "occupation": "부동산 중개인",
+    "tags": [
+      "중개인",
+      "자영업자",
+      "관리소장"
+    ],
+    "appearance": "A Korean 49-year-old man: receding hairline, friendly salesman smile lines, wearing a plain navy polo shirt.",
+    "portrait": {
+      "tone": "#e0b896",
+      "accessory": "none",
+      "hair": "short",
+      "hairColor": "#2a2a2a",
+      "shirt": "#2f3f6b"
+    },
+    "sprites": {
+      "neutral": "/api/media/44dd1fa86c776a8374c89266",
+      "shaken": "/api/media/9236db05c6f52fe85d9fc405",
+      "surprised": "/api/media/9d70ad60e1665d55eb717131"
+    }
+  },
+  {
+    "id": "p-influencer-f",
+    "gender": "female",
+    "age": 30,
+    "occupation": "인플루언서",
+    "tags": [
+      "유튜버",
+      "인플루언서",
+      "스트리머",
+      "쇼핑몰 운영자"
+    ],
+    "appearance": "A Korean 30-year-old woman: long highlighted brown hair, trendy makeup, wearing a cropped pastel jacket.",
+    "portrait": {
+      "tone": "#ecc6a6",
+      "accessory": "none",
+      "hair": "long",
+      "hairColor": "#6b4a32",
+      "shirt": "#c9d6ef"
+    },
+    "sprites": {
+      "neutral": "/api/media/3405fd8e8364e6e3f2b35bdc",
+      "shaken": "/api/media/ae48a89ba7ad59b0c490c6d9",
+      "surprised": "/api/media/17687bc93986e5187eb82471"
+    }
+  },
+  {
+    "id": "p-police-m",
+    "gender": "male",
+    "age": 30,
+    "occupation": "순경",
+    "tags": [
+      "경찰관",
+      "순경",
+      "출동 경찰"
+    ],
+    "appearance": "A Korean 30-year-old man: short neat hair, alert eyes, wearing a plain dark navy uniform shirt without badges or text.",
+    "portrait": {
+      "tone": "#e0b896",
+      "accessory": "none",
+      "hair": "short",
+      "hairColor": "#121212",
+      "shirt": "#1d2b45"
+    },
+    "sprites": {
+      "neutral": "/api/media/dfc08df66a2be05f9dfe4e76",
+      "shaken": "/api/media/983e0ae575d516234d99cefe",
+      "surprised": "/api/media/c55b62e3f2636b9675a01586"
+    }
+  },
+  {
+    "id": "p-vet-f",
+    "gender": "female",
+    "age": 33,
+    "occupation": "수의사",
+    "tags": [
+      "수의사",
+      "펫샵 사장",
+      "동물병원 원장"
+    ],
+    "appearance": "A Korean 33-year-old woman: hair in a low bun, warm smile, wearing a light green clinic coat.",
+    "portrait": {
+      "tone": "#ecc6a6",
+      "accessory": "none",
+      "hair": "bun",
+      "hairColor": "#2a1d14",
+      "shirt": "#bfe0c9"
+    },
+    "sprites": {
+      "neutral": "/api/media/0fd3dfb31c5509c2758a7808",
+      "shaken": "/api/media/1bc225fcb8b56ef941541bf8",
+      "surprised": "/api/media/bb9763f8f57272c670715e3d"
+    }
+  },
+  {
+    "id": "p-dad-m",
+    "gender": "male",
+    "age": 40,
+    "occupation": "회사원 아빠",
+    "tags": [
+      "아빠",
+      "회사원",
+      "이웃",
+      "입주민"
+    ],
+    "appearance": "A Korean 40-year-old man: short hair, slightly tired kind face, wearing a casual olive cardigan over a tee.",
+    "portrait": {
+      "tone": "#e0b896",
+      "accessory": "none",
+      "hair": "short",
+      "hairColor": "#1b1b1b",
+      "shirt": "#6b6b45"
+    },
+    "sprites": {
+      "neutral": "/api/media/7bc1303871f21ff644eddf92",
+      "shaken": "/api/media/8d1bee8ec2bd41911f197821",
+      "surprised": "/api/media/4f0679daa1bb9c96d1409e04"
+    }
+  },
+  {
+    "id": "p-painter-m",
+    "gender": "male",
+    "age": 35,
+    "occupation": "화가",
+    "tags": [
+      "화가",
+      "예술가",
+      "공방 운영자",
+      "사진작가"
+    ],
+    "appearance": "A Korean 35-year-old man: shoulder-length tied-back hair, short beard, wearing a paint-stained denim shirt.",
+    "portrait": {
+      "tone": "#e0b896",
+      "accessory": "none",
+      "hair": "ponytail",
+      "hairColor": "#221a14",
+      "shirt": "#4a6fa5"
+    },
+    "sprites": {
+      "neutral": "/api/media/3a45ccff0e2e6661a621b15c",
+      "shaken": "/api/media/dbc64ea7cf433920a496f2c8",
+      "surprised": "/api/media/8d142ff8f900ad33dd02aeb3"
+    }
+  },
+  {
+    "id": "p-startup-f",
+    "gender": "female",
+    "age": 27,
+    "occupation": "스타트업 직원",
+    "tags": [
+      "스타트업 직원",
+      "기획자",
+      "마케터",
+      "회사원"
+    ],
+    "appearance": "A Korean 27-year-old woman: medium straight hair tucked behind ears, wearing a casual striped shirt.",
+    "portrait": {
+      "tone": "#ecc6a6",
+      "accessory": "none",
+      "hair": "bob",
+      "hairColor": "#1e1611",
+      "shirt": "#d0d7e2"
+    },
+    "sprites": {
+      "neutral": "/api/media/7d08f2b53cbaf23bbe032440",
+      "shaken": "/api/media/ea0e02e56765296a146fafa9",
+      "surprised": "/api/media/033db08259f9c7b5148517b2"
+    }
+  },
+  {
+    "id": "p-shop-f",
+    "gender": "female",
+    "age": 45,
+    "occupation": "가게 사장",
+    "tags": [
+      "빨래방 점주",
+      "가게 주인",
+      "분식집 사장",
+      "자영업자"
+    ],
+    "appearance": "A Korean 45-year-old woman: short practical haircut, sharp observant eyes, wearing a dark green apron over a striped shirt.",
+    "portrait": {
+      "tone": "#ecc6a6",
+      "accessory": "none",
+      "hair": "short",
+      "hairColor": "#22180f",
+      "shirt": "#2f5d46"
+    },
+    "sprites": {
+      "neutral": "/api/media/fac380c7cd1e7f360fc79362",
+      "shaken": "/api/media/cd262a497b0d6df7db9ce513",
+      "surprised": "/api/media/7a5635dd9eeed1cd67881813"
+    }
+  },
+  {
+    "id": "p-taxi-m",
+    "gender": "male",
+    "age": 52,
+    "occupation": "택시 기사",
+    "tags": [
+      "택시 기사",
+      "운전기사",
+      "대리기사"
+    ],
+    "appearance": "A Korean 52-year-old man: short graying hair, sun-tanned face, wearing a beige jacket.",
+    "portrait": {
+      "tone": "#c9a07a",
+      "accessory": "none",
+      "hair": "short",
+      "hairColor": "#5a5a5a",
+      "shirt": "#bfa98a"
+    },
+    "sprites": {
+      "neutral": "/api/media/6e7cf83dc34c569513fb1d88",
+      "shaken": "/api/media/2b4246deda01d1d7ee815409",
+      "surprised": "/api/media/7a6f170b59f53939e69a58c6"
+    }
+  },
+  {
+    "id": "p-farmer-m",
+    "gender": "male",
+    "age": 58,
+    "occupation": "농부",
+    "tags": [
+      "농부",
+      "귀농인",
+      "과수원 주인",
+      "시골 이웃"
+    ],
+    "appearance": "A Korean 58-year-old man: weathered tanned face, short gray hair, wearing a khaki work vest over a plaid shirt.",
+    "portrait": {
+      "tone": "#b98c64",
+      "accessory": "none",
+      "hair": "short",
+      "hairColor": "#7a7a7a",
+      "shirt": "#6b6545"
+    },
+    "sprites": {
+      "neutral": "/api/media/84c2a611cda664238abfbc27",
+      "shaken": "/api/media/0a366e173b17a521de861905",
+      "surprised": "/api/media/e477b3efdcad2f4e5b866204"
+    }
+  },
+  {
+    "id": "p-guard-m",
+    "gender": "male",
+    "age": 64,
+    "occupation": "경비원",
+    "tags": [
+      "경비원",
+      "관리원",
+      "아파트 경비"
+    ],
+    "appearance": "A Korean 64-year-old man: short white-gray hair, kind wrinkled face, wearing a plain dark gray security guard uniform jacket without text.",
+    "portrait": {
+      "tone": "#e0b896",
+      "accessory": "none",
+      "hair": "short",
+      "hairColor": "#9a9a9a",
+      "shirt": "#3a3f45"
+    },
+    "sprites": {
+      "neutral": "/api/media/e8f524b35ca88c65ed67c3c7",
+      "shaken": "/api/media/cc27ffa9fbff7e65a39eb8fe",
+      "surprised": "/api/media/8014a2840f835d1b0c42bbf4"
+    }
+  },
+  {
+    "id": "p-grandma-f",
+    "gender": "female",
+    "age": 71,
+    "occupation": "할머니",
+    "tags": [
+      "할머니",
+      "노인",
+      "이웃 어르신",
+      "건물 주민"
+    ],
+    "appearance": "A Korean 71-year-old woman: short curly gray permed hair, warm wrinkled face, wearing a purple knit cardigan.",
+    "portrait": {
+      "tone": "#ecc6a6",
+      "accessory": "none",
+      "hair": "curly",
+      "hairColor": "#9b9b9b",
+      "shirt": "#6b4a7a"
+    },
+    "sprites": {
+      "neutral": "/api/media/32c59b31e375a13ac720c15b",
+      "shaken": "/api/media/7fe00be37dff94a9a604414a",
+      "surprised": "/api/media/9b8e671d8df8f0e7b809e445"
+    }
+  },
+  {
+    "id": "p-grandpa-m",
+    "gender": "male",
+    "age": 74,
+    "occupation": "할아버지",
+    "tags": [
+      "할아버지",
+      "노인",
+      "경로당 회장",
+      "이웃 어르신"
+    ],
+    "appearance": "A Korean 74-year-old man: thin white hair, deep wrinkles, wearing a brown wool vest over a beige shirt.",
+    "portrait": {
+      "tone": "#e0b896",
+      "accessory": "none",
+      "hair": "bald",
+      "hairColor": "#d0d0d0",
+      "shirt": "#6b5038"
+    },
+    "sprites": {
+      "neutral": "/api/media/146ad0491683d3d2d7684f84",
+      "shaken": "/api/media/17bf2f1ff36da13ecfadbf20",
+      "surprised": "/api/media/5e0f0e0ff6ade76af18b698a"
+    }
+  },
+  {
+    "id": "p-landlady-f",
+    "gender": "female",
+    "age": 62,
+    "occupation": "건물주",
+    "tags": [
+      "건물주",
+      "집주인",
+      "임대인"
+    ],
+    "appearance": "A Korean 62-year-old woman: elegant short permed hair, pearl earrings, wearing a burgundy blouse.",
+    "portrait": {
+      "tone": "#ecc6a6",
+      "accessory": "none",
+      "hair": "curly",
+      "hairColor": "#3a2a22",
+      "shirt": "#7a2b3a"
+    },
+    "sprites": {
+      "neutral": "/api/media/6f365d0608060347adde1357",
+      "shaken": "/api/media/1da3af201bd72bf2f4858967",
+      "surprised": "/api/media/5607b1f1ae2ab8c939bf9bca"
+    }
+  },
+  {
+    "id": "p-cleaner-f",
+    "gender": "female",
+    "age": 58,
+    "occupation": "미화원",
+    "tags": [
+      "미화원",
+      "청소 노동자",
+      "관리원"
+    ],
+    "appearance": "A Korean 58-year-old woman: hair tied back, sturdy kind face, wearing a plain light blue work uniform.",
+    "portrait": {
+      "tone": "#ecc6a6",
+      "accessory": "none",
+      "hair": "bun",
+      "hairColor": "#4a4a4a",
+      "shirt": "#8fb0d3"
+    },
+    "sprites": {
+      "neutral": "/api/media/6243fb1f668bd3759fd333a7",
+      "shaken": "/api/media/74c224a1a12dab9426931942",
+      "surprised": "/api/media/97073e7157528698b8b6e03b"
+    }
+  },
+  {
+    "id": "p-retired-m",
+    "gender": "male",
+    "age": 66,
+    "occupation": "은퇴 공무원",
+    "tags": [
+      "은퇴자",
+      "동네 어르신",
+      "자원봉사자"
+    ],
+    "appearance": "A Korean 66-year-old man: neatly combed gray hair, square glasses, wearing a navy windbreaker.",
+    "portrait": {
+      "tone": "#e0b896",
+      "accessory": "glasses",
+      "hair": "short",
+      "hairColor": "#8a8a8a",
+      "shirt": "#1f2a44"
+    },
+    "sprites": {
+      "neutral": "/api/media/9b7125af428a337b5837fe43",
+      "shaken": "/api/media/33f138f5dd144380e7a8de61",
+      "surprised": "/api/media/21448530306bdde65b458be7"
+    }
+  },
+  {
+    "id": "p-rep-m",
+    "gender": "male",
+    "age": 57,
+    "occupation": "입주자 대표",
+    "tags": [
+      "입주자 대표",
+      "아파트 회장",
+      "관리위원"
+    ],
+    "appearance": "A Korean 57-year-old man: balding with gray sides, serious face, wearing a gray sweater vest over a white shirt.",
+    "portrait": {
+      "tone": "#e0b896",
+      "accessory": "none",
+      "hair": "bald",
+      "hairColor": "#6a6a6a",
+      "shirt": "#7a7a7a"
+    },
+    "sprites": {
+      "neutral": "/api/media/9592b81a83c95161bfcab79a",
+      "shaken": "/api/media/40ad57b724f8c22efb8a2ada",
+      "surprised": "/api/media/51ad29434a4f03b5e224c707"
+    }
+  },
+  {
+    "id": "p-market-f",
+    "gender": "female",
+    "age": 55,
+    "occupation": "시장 상인",
+    "tags": [
+      "시장 상인",
+      "반찬가게 사장",
+      "노점상"
+    ],
+    "appearance": "A Korean 55-year-old woman: short curly hair, lively expressive face, wearing a quilted vest and an apron.",
+    "portrait": {
+      "tone": "#ecc6a6",
+      "accessory": "none",
+      "hair": "curly",
+      "hairColor": "#2a2a2a",
+      "shirt": "#8a5a3a"
+    },
+    "sprites": {
+      "neutral": "/api/media/e6302ca1f203b3461bbd6a6b",
+      "shaken": "/api/media/dc99d4b7c0c4d8b0300cc820",
+      "surprised": "/api/media/1548c9135832ee2e39bdc14e"
+    }
+  },
+  {
+    "id": "p-teen-m",
+    "gender": "male",
+    "age": 16,
+    "occupation": "고등학생",
+    "tags": [
+      "고등학생",
+      "학생",
+      "아들"
+    ],
+    "appearance": "A Korean 16-year-old teenage boy: short neat hair, youthful face, wearing a navy Korean high school uniform blazer.",
+    "portrait": {
+      "tone": "#e0b896",
+      "accessory": "none",
+      "hair": "short",
+      "hairColor": "#111111",
+      "shirt": "#1f2a44"
+    },
+    "sprites": {
+      "neutral": "/api/media/6c69edd81e6badd1cfea8f23",
+      "shaken": "/api/media/48d5288626adffd696d765a5",
+      "surprised": "/api/media/7106853277eca8e71d40f82b"
+    }
+  },
+  {
+    "id": "p-teen-f",
+    "gender": "female",
+    "age": 17,
+    "occupation": "고등학생",
+    "tags": [
+      "고등학생",
+      "학생",
+      "딸"
+    ],
+    "appearance": "A Korean 17-year-old teenage girl: straight hair with bangs, youthful face, wearing a navy Korean high school uniform blazer with a ribbon.",
+    "portrait": {
+      "tone": "#ecc6a6",
+      "accessory": "none",
+      "hair": "bob",
+      "hairColor": "#121212",
+      "shirt": "#1f2a44"
+    },
+    "sprites": {
+      "neutral": "/api/media/87de89406b2dbe72f5a3d306",
+      "shaken": "/api/media/ca773e55ab9b43979e851b54",
+      "surprised": "/api/media/648d9833a6ed4b02a32f0ec1"
+    }
+  },
+  {
+    "id": "p-kid-f",
+    "gender": "female",
+    "age": 10,
+    "occupation": "초등학생",
+    "tags": [
+      "초등학생",
+      "어린이",
+      "딸"
+    ],
+    "appearance": "A Korean 10-year-old girl: pigtails, round cheerful face, wearing a yellow hoodie.",
+    "portrait": {
+      "tone": "#ecc6a6",
+      "accessory": "none",
+      "hair": "ponytail",
+      "hairColor": "#1a1a1a",
+      "shirt": "#e8c547"
+    },
+    "sprites": {
+      "neutral": "/api/media/c5c017a9ef518516d1d2e956",
+      "shaken": "/api/media/c40541d65ecb3055c2d3d674",
+      "surprised": "/api/media/6f4d36be24539a63058dad48"
+    }
+  },
+  {
+    "id": "p-kid-m",
+    "gender": "male",
+    "age": 11,
+    "occupation": "초등학생",
+    "tags": [
+      "초등학생",
+      "어린이",
+      "아들"
+    ],
+    "appearance": "A Korean 11-year-old boy: short bowl-cut hair, playful face, wearing a blue striped t-shirt.",
+    "portrait": {
+      "tone": "#e0b896",
+      "accessory": "none",
+      "hair": "short",
+      "hairColor": "#141414",
+      "shirt": "#4a7ab8"
+    },
+    "sprites": {
+      "neutral": "/api/media/7eb19ac842f41d3df0033efb",
+      "shaken": "/api/media/7cc6dc887ebb1d206ad8a30f",
+      "surprised": "/api/media/e530214302376dbc5be51829"
+    }
+  },
+  {
+    "id": "p-service-f",
+    "gender": "female",
+    "age": 29,
+    "occupation": "서비스직",
+    "tags": [
+      "승무원",
+      "호텔리어",
+      "서비스직",
+      "매장 매니저"
+    ],
+    "appearance": "A Korean 29-year-old woman: hair in a neat low bun, polished makeup, wearing a plain navy uniform blazer without logos.",
+    "portrait": {
+      "tone": "#ecc6a6",
+      "accessory": "none",
+      "hair": "bun",
+      "hairColor": "#1a120c",
+      "shirt": "#1f2a44"
+    },
+    "sprites": {
+      "neutral": "/api/media/3e29e76cb1bb8499411c2258",
+      "shaken": "/api/media/2146d4c6b05f68ff640b1a01",
+      "surprised": "/api/media/74322f2afbe3bcb4e8bdad5c"
+    }
+  }
+]

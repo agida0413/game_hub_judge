@@ -1,0 +1,204 @@
+/* ==========================================================================
+   법정 공방 고도화 — 이의 있음! · 증인 신빙성 · 변론 조립 카드 · 판정 해설(복기) · 명변론 전당 · 시즌
+   ========================================================================== */
+
+/* 이의 있음! — 상대측 반론 대사창 오른쪽 위, 붉은 도장처럼 */
+.objection-btn { position: absolute; top: -18px; right: 14px; z-index: 4; padding: 7px 14px; border-radius: 4px; cursor: pointer;
+  font-family: var(--serif); font-weight: 900; font-size: 15px; letter-spacing: 0.06em; color: #fff4ec;
+  background: linear-gradient(180deg, #b3261e, #7e1612); border: 1px solid #e0544a; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  transform: rotate(-2deg); animation: obj-in 0.25s ease-out; }
+.objection-btn:hover { filter: brightness(1.12); }
+@keyframes obj-in { from { opacity: 0; transform: rotate(-2deg) scale(0.85); } }
+.objection-queued { position: absolute; top: -14px; right: 14px; z-index: 4; padding: 3px 10px; border-radius: 3px; font-size: 11.5px; font-weight: 700;
+  color: #ffb4a8; background: #2a0b0b; border: 1px dashed #b3261e; }
+
+/* 증인 신빙성 게이지 — 증인석 이름 옆 */
+.cred-gauge { display: inline-flex; align-items: center; gap: 6px; margin-left: 10px; font-size: 11px; }
+.cred-gauge small { color: var(--faint); }
+.cred-gauge i { position: relative; width: 72px; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.12); overflow: hidden; }
+.cred-gauge em { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, #7fbf8f, #c9e0a8); transition: width 0.6s ease; }
+.cred-gauge.mid em { background: linear-gradient(90deg, #d9a441, #f0c76a); }
+.cred-gauge.low em { background: linear-gradient(90deg, #b3261e, #e0544a); }
+.cred-gauge b { min-width: 22px; font-variant-numeric: tabular-nums; color: var(--paper); }
+
+
+/* 판정 해설 (복기) */
+.review-wrap { margin: 10px 0; border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; background: rgba(255, 255, 255, 0.03); }
+.review-wrap summary { cursor: pointer; font-weight: 700; color: var(--brass-2); }
+.review-title { font-family: var(--serif); font-size: 16px; margin: 8px 0; }
+.review-title small { font-family: var(--sans); font-size: 12px; color: var(--faint); font-weight: 500; }
+.review-tips { margin: 0 0 10px; padding-left: 18px; display: grid; gap: 4px; font-size: 13px; color: var(--paper); }
+.review-rounds { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.review-round { border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; background: rgba(0, 0, 0, 0.18); }
+.review-round.penalty { border-color: #8e2424; }
+.rr-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+.rr-score { font-family: var(--serif); font-weight: 900; font-size: 18px; }
+.rr-score.good { color: #8fe0b0; }
+.rr-score.bad { color: #ff8a7a; }
+.rr-bars { display: grid; gap: 3px; margin-bottom: 6px; }
+.rr-bar { display: grid; grid-template-columns: 28px 1fr 24px; align-items: center; gap: 6px; font-size: 11px; color: var(--faint); }
+.rr-bar i { font-style: normal; }
+.rr-bar b { color: var(--sub); text-align: right; font-variant-numeric: tabular-nums; }
+.rr-bar em { display: block; height: 5px; border-radius: 3px; background: linear-gradient(90deg, #8a6d3b, #d9b25e); }
+.rr-notes { margin: 0; padding-left: 16px; font-size: 12px; color: var(--sub); display: grid; gap: 2px; }
+.rr-notes .good { color: #8fe0b0; }
+.rr-notes .bad { color: #ff9a8a; }
+.rr-comment { margin: 6px 0 0; font-size: 12px; color: var(--faint); }
+.review-line { font-size: 12.5px; margin: 8px 0 0; color: var(--sub); }
+.review-line b { color: var(--brass-2); margin-right: 6px; }
+
+/* 명변론 전당 — 판결 화면에서 올리기 */
+.hall-offer { display: grid; gap: 6px; margin: 8px 0; padding: 8px 10px; border: 1px dashed rgba(201, 162, 94, 0.5); border-radius: 6px; }
+.hall-offer-label { font-size: 13px; font-weight: 700; color: var(--brass-2); }
+.hall-offer-label small { color: var(--faint); font-weight: 500; }
+.hall-offer-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* 순위 — 이번 시즌 | 전체 · 명변론 정렬 */
+.rank-mode, .hall-sort { display: inline-flex; gap: 4px; padding: 3px; border-radius: 8px; background: rgba(0, 0, 0, 0.3); border: 1px solid var(--line); margin-bottom: 10px; }
+.rank-mode button, .hall-sort button { padding: 6px 14px; border: 0; border-radius: 6px; background: transparent; color: var(--sub); font-weight: 700; cursor: pointer; }
+.rank-mode button.on, .hall-sort button.on { background: var(--brass); color: #1a120b; }
+.season-head { display: grid; gap: 4px; margin-bottom: 10px; }
+.season-head b { font-family: var(--serif); font-size: 17px; }
+.season-head small { color: var(--faint); font-size: 12px; }
+.season-left { justify-self: start; padding: 1px 8px; border-radius: 3px; font-size: 11.5px; font-weight: 800; color: #e9d3c6; background: #1d0909; border: 1px solid #8e2424; }
+.season-me { font-size: 13px; color: var(--sub); }
+.season-me b { color: var(--paper); }
+.season-past { margin-top: 14px; font-size: 13px; color: var(--sub); }
+.season-past h4 { margin: 0 0 6px; font-size: 13px; color: var(--brass-2); }
+.season-past p { margin: 2px 0; }
+.season-past b { margin-right: 8px; color: var(--paper); }
+.rank-season { display: block; font-size: 12.5px; color: var(--sub); margin-top: 2px; }
+.season-badges { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.season-badge { padding: 1px 8px; border-radius: 10px; font-size: 11px; font-weight: 700; border: 1px solid var(--line); color: var(--paper); background: rgba(255, 255, 255, 0.06); white-space: nowrap; }
+.season-badge.p1 { border-color: #d9b25e; background: rgba(217, 178, 94, 0.16); }
+
+/* 명변론 전당 목록 */
+.hall-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+.hall-head p { margin: 0; }
+.hall-list { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 10px; }
+.hall-item { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; background: rgba(255, 255, 255, 0.03); }
+.hall-meta { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; font-size: 12.5px; color: var(--sub); }
+.hall-meta b { color: var(--paper); font-size: 14px; }
+.hall-meta em { font-style: normal; color: #8fe0b0; font-weight: 800; }
+.hall-by { margin-left: auto; color: var(--brass-2); font-weight: 700; }
+.hall-text { margin: 8px 0; font-size: 14px; line-height: 1.7; color: var(--paper); cursor: pointer; white-space: pre-wrap;
+  display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.hall-text.open { -webkit-line-clamp: unset; display: block; }
+.hall-actions { display: flex; gap: 8px; align-items: center; }
+
+@media (max-width: 640px) {
+  .objection-btn { top: -16px; right: 8px; font-size: 14px; padding: 6px 12px; }
+  .cred-gauge i { width: 52px; }
+  .review-rounds { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* 복기는 어디에 놓여도(휴대폰 판결 탭의 밝은 종이 위에서도) 읽히게 — 자체 어두운 바탕 */
+.review { background: #15100c; color: var(--paper); padding: 10px 12px; border-radius: 6px; border: 1px solid var(--line); }
+/* 시즌 순위 — 티어 배지 자리를 비워 두어 점수가 오른쪽 열에 맞게 */
+.rk-medal-slot { display: inline-block; width: 28px; }
+
+
+/* ---------------- 고도화: 조립 추천 · 점검표 · 이의 사유 · 증인 태도 · 시즌 등급 */
+
+.counter-grounds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 4px 0 10px; }
+.counter-grounds button { text-align: left; padding: 8px; border-radius: 8px; border: 1px solid rgba(127,127,127,.35); background: transparent; color: inherit; cursor: pointer; }
+.counter-grounds button b { display: block; font-size: 13px; }
+.counter-grounds button small { font-size: 11px; opacity: .7; }
+.counter-grounds button.on { border-color: #c0392b; background: rgba(192,57,43,.12); }
+.counter-fire { text-align: center; padding: 10px 0; }
+.counter-fire p { margin: 0 0 10px; }
+@media (max-width: 480px) { .counter-grounds { grid-template-columns: 1fr; } }
+
+.cred-mood { font-size: 11px; padding: 0 6px; border-radius: 8px; margin-left: 4px; background: rgba(127,127,127,.2); white-space: nowrap; }
+.cred-mood.m-nervous { background: rgba(230,160,40,.25); }
+.cred-mood.m-defensive { background: rgba(70,120,200,.25); }
+.cred-mood.m-evasive { background: rgba(150,90,190,.25); }
+.cred-mood.m-breaking { background: rgba(192,57,43,.35); animation: credShake .5s ease-in-out 2; }
+@keyframes credShake { 25% { transform: translateX(-2px) } 75% { transform: translateX(2px) } }
+@media (prefers-reduced-motion: reduce) { .cred-mood.m-breaking { animation: none; } }
+
+.season-tier { display: inline-flex; align-items: center; gap: 3px; font-size: 12px; padding: 1px 7px 1px 3px; border-radius: 10px; font-weight: 600; margin-right: 6px; white-space: nowrap; background: rgba(127,127,127,.18); }
+.season-tier i { font-style: normal; display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; font-size: 10px; background: rgba(0,0,0,.25); color: #fff; }
+.season-tier.sm { font-size: 10px; padding: 0 5px 0 2px; }
+.season-tier.sm i { width: 13px; height: 13px; font-size: 8px; }
+.st-apprentice { color: #8a8f98; }
+.st-regular { color: #3f8f6b; }
+.st-fine { color: #3a78c2; }
+.st-excellent { color: #8e5bc9; }
+.st-honor { color: #c9a227; }
+.season-tier.st-none { font-weight: 400; opacity: .7; }
+.season-mine { margin: 8px 0 12px; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(127,127,127,.3); }
+.season-mine .sm-top { display: flex; align-items: center; gap: 8px; }
+.season-mine .sm-bar { height: 6px; border-radius: 3px; background: rgba(127,127,127,.2); margin: 8px 0 4px; overflow: hidden; }
+.season-mine .sm-bar em { display: block; height: 100%; background: linear-gradient(90deg, #3a78c2, #c9a227); }
+.season-tier-legend { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 10px; margin: 8px 0 0; padding: 0; }
+.season-tier-legend li { display: inline-flex; align-items: center; opacity: .6; }
+.season-tier-legend li.on { opacity: 1; }
+.season-tier-legend small { font-size: 10px; margin-left: -2px; }
+.season-badge.px { opacity: .9; }
+
+/* ---------------- 증인석 증언 · 추천 질문 · 반전 · 증언 검증 · 휴정 · 이의 반박 */
+.cutin-stamp.broken { background: #b3261e; color: #fff; letter-spacing: .2em; }
+.twist-reveal { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 16px; background: radial-gradient(circle at 50% 40%, rgba(120,10,10,.55), rgba(0,0,0,.88)); animation: twistIn .5s ease-out;
+  overflow-y: auto; }   /* 가로 휴대폰처럼 낮은 화면에서 카드가 넘치면 스크롤 (버튼에 닿게) */
+@keyframes twistIn { from { opacity: 0; } }
+.twist-card { max-width: 520px; width: 100%; text-align: center; padding: 22px 18px; border-radius: 14px; background: #120d0d; color: #f6eded; border: 1px solid #7a1d1d; box-shadow: 0 0 40px rgba(179,38,30,.45); }
+.twist-tag { display: inline-block; font-size: 12px; letter-spacing: .3em; color: #ff8a80; margin-bottom: 10px; }
+.twist-line { font-size: 20px; font-weight: 700; line-height: 1.45; margin: 0 0 10px; }
+.twist-culprit { margin: 0 0 16px; opacity: .85; }
+.testimony-report { margin: 12px 0; padding: 12px; border-radius: 10px; border: 1px solid rgba(127,127,127,.3); }
+.testimony-report h4 { margin: 0 0 6px; }
+.testimony-report h4 small { font-weight: 400; font-size: 12px; opacity: .7; margin-left: 6px; }
+.testimony-report ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
+.testimony-report li { display: flex; flex-wrap: wrap; gap: 2px 8px; padding: 8px; border-radius: 8px; background: rgba(127,127,127,.08); }
+.testimony-report .tr-who { font-weight: 700; }
+.testimony-report .tr-badge { margin-left: auto; font-size: 11px; padding: 1px 7px; border-radius: 8px; background: rgba(192,57,43,.18); color: #c0392b; }
+.testimony-report .tr-badge.ok { background: rgba(47,138,87,.18); color: #2f8a57; }
+.testimony-report .tr-truth, .testimony-report .tr-motive, .testimony-report .tr-ev { flex-basis: 100%; font-size: 13px; }
+.testimony-report .tr-motive, .testimony-report .tr-ev { opacity: .8; }
+.tr-twist { margin-top: 10px; padding: 10px; border-radius: 8px; border: 1px dashed rgba(179,38,30,.6); }
+.tr-twist.found { border-style: solid; background: rgba(179,38,30,.08); }
+.tr-twist p { margin: 4px 0 0; }
+.cmd.reply-cmd .cmd-icon { background: #8e5bc9; }
+.cmd.inquiry-cmd .cmd-icon { background: var(--seal); }
+.cmd.inquiry-cmd small { white-space: normal; overflow-wrap: anywhere; }
+
+/* 판세 흐름 — 판결 뒤 장면별 심증 변화 (가로 막대: 0 을 가운데로 + 는 오른쪽 · − 는 왼쪽) */
+.momentum { display: grid; gap: 10px; }
+.momentum-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.momentum-head h4 { margin: 0; font-family: var(--serif); }
+.momentum-head small { color: var(--faint); }
+.momentum-picks { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.momentum-pick { padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line-2); font-size: 13px; line-height: 1.45; }
+.momentum-pick small { display: block; font-size: 11px; font-weight: 800; letter-spacing: .06em; }
+.momentum-pick.best { border-color: rgba(121, 171, 143, .6); background: var(--jade-soft); }
+.momentum-pick.best small { color: var(--jade); }
+.momentum-pick.worst { border-color: rgba(217, 122, 95, .6); background: rgba(217, 122, 95, .1); }
+.momentum-pick.worst small { color: var(--pros); }
+.momentum ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.momentum li { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) 34px; align-items: center; gap: 8px; font-size: 13px; }
+.momentum li .m-label { min-width: 0; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.35; }
+.momentum li .m-label em { font-style: normal; color: var(--faint); font-size: 11.5px; margin-left: 4px; }
+.momentum li .m-bar { position: relative; height: 10px; border-radius: 5px; background: rgba(128, 128, 128, .18); }
+.momentum li .m-bar::before { content: ''; position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1px; background: var(--line-2); }
+.momentum li .m-bar i { position: absolute; top: 1px; bottom: 1px; border-radius: 4px; }
+.momentum li .m-bar i.up { left: 50%; background: var(--jade); }
+.momentum li .m-bar i.down { right: 50%; background: var(--pros); }
+.momentum li .m-total { text-align: right; font-variant-numeric: tabular-nums; font-weight: 800; font-size: 12px; }
+.momentum li .m-total.up { color: var(--jade); }
+.momentum li .m-total.down { color: var(--pros); }
+.momentum li.key { font-weight: 800; }
+.momentum-foot { font-size: 12px; color: var(--faint); margin: 0; }
+.confront-list { display: grid; gap: 10px; max-height: 50vh; overflow-y: auto; }
+.confront-group { display: grid; gap: 4px; }
+.confront-group > b { font-size: 13px; }
+
+/* 휴대폰 판결 아래 칸 — 명변론 전당 올리기를 한 줄 제목 · 작은 버튼으로 (라운드 3개면 높이 211px → 약 110px) */
+.vm-foot .hall-offer { margin: 0; padding: 6px 8px; gap: 4px; }
+.vm-foot .hall-offer-label { font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vm-foot .hall-offer-label small { font-size: 11px; }
+.vm-foot .hall-offer-btns .btn { min-height: 36px; padding: 6px 10px; font-size: 12.5px; }
+/* 첫 변론 전 — 재판장이 권한 증인석 */
+.cmd.stand-cmd { border-color: rgba(193, 68, 46, 0.7); box-shadow: 0 0 0 2px rgba(193, 68, 46, 0.18); }
+.cmd.stand-cmd .cmd-icon { background: #8c3422; }
+.cmd.stand-cmd small { white-space: normal; overflow-wrap: anywhere; }

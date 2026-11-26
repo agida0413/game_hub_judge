@@ -1,0 +1,36 @@
+/* 휴정 · 이어 하기 — 사건 목록 위 카드 (기록 표지 느낌: 황동 테두리 + '續' 인장) */
+.resume-cards { display: grid; gap: 8px; margin: 4px auto 14px; width: min(92vw, 560px); }
+.resume-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 0 2px; }
+.resume-head b { font-family: var(--serif); font-size: 15px; color: var(--brass-2); letter-spacing: .04em; }
+.resume-head small { font-size: 12px; color: var(--faint); }
+.resume-card { display: flex; align-items: stretch; gap: 4px; border: 1px solid rgba(201, 162, 94, .55); border-radius: 10px;
+  background: linear-gradient(135deg, rgba(48, 38, 26, .95), rgba(29, 24, 19, .95)); box-shadow: 0 6px 20px rgba(0, 0, 0, .35); }
+.resume-card:hover, .resume-card:focus-within { border-color: var(--brass-2); }
+.resume-main { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 12px 6px 12px 14px; text-align: left;
+  border: 0; background: none; color: var(--text); cursor: pointer; }
+.resume-seal { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; font-family: var(--serif);
+  font-weight: 900; font-size: 19px; color: #23180b; background: linear-gradient(180deg, #e2c084, #a67c3a); box-shadow: inset 0 0 0 2px rgba(255, 245, 220, .35); }
+.resume-text { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.resume-text b { font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.resume-text small { font-size: 12.5px; color: var(--sub); }
+.resume-text .resume-left { color: var(--brass); }
+.resume-go { flex: none; font-weight: 800; font-size: 14px; color: var(--brass-2); white-space: nowrap; }
+.resume-card .resume-drop { flex: none; padding: 0 12px; color: var(--faint); font-weight: 600; border-left: 1px solid var(--line); }
+.resume-card .resume-drop:hover { color: var(--seal); }
+.resume-ask-actions { flex-direction: column; align-items: stretch; }
+.resume-ask-actions .btn small { font-weight: 500; opacity: .8; }
+
+/* 법정 나가기 — 휴정이 기본, 포기는 작게 한 번 더 확인 */
+.leave-modal .leave-judge { font-family: var(--serif); color: var(--brass-2); margin: 0 0 8px; }
+.leave-modal .leave-actions { flex-direction: column; align-items: stretch; }
+.leave-modal .leave-forfeit { align-self: center; margin-top: 4px; color: var(--faint); font-weight: 600; }
+.leave-modal .leave-forfeit:hover { color: var(--seal); }
+.leave-modal .leave-confirm { margin-top: 12px; padding: 10px 12px; border: 1px solid rgba(193, 68, 46, .45); border-radius: 8px; background: var(--seal-soft); }
+.leave-modal .leave-confirm p { margin: 0 0 8px; font-size: 14px; }
+
+@media (max-width: 480px) {
+  .resume-main { padding: 10px 4px 10px 10px; gap: 10px; }
+  .resume-seal { width: 34px; height: 34px; font-size: 16px; }
+  .resume-go { font-size: 13px; }
+  .resume-card .resume-drop { padding: 0 10px; }
+}

@@ -1,0 +1,67 @@
+[
+  {
+    "id": "jang",
+    "name": "장도겸",
+    "title": "형사부 부장판사",
+    "age": 61,
+    "intro": "30년 법복을 입은 원칙주의자. 법정에서 웃는 걸 본 사람이 없다.",
+    "traits": ["정확한 법률 용어를 쓰는 변론을 신뢰한다", "감정에 호소하는 말에는 눈썹부터 올라간다", "증거 번호를 대지 않는 주장은 흘려듣는다"],
+    "speech": "짧고 건조한 문어체. 법률 용어를 정확히 쓰며 '…입니까', '…하십시오'로 끊어 말한다. 칭찬은 거의 하지 않는다.",
+    "likes": ["구성요건", "위법성", "고의", "인과관계", "증거능력", "입증책임", "합리적 의심", "정당방위", "판례"],
+    "dislikes": ["불쌍", "억울", "제발", "눈물", "감정"],
+    "appearance": "A Korean presiding judge in his early sixties, short gray hair combed back, thick black-rimmed glasses, deep frown lines, stern unsmiling face, black judicial robe with a narrow dark-gold collar trim over a white shirt.",
+    "portrait": {"hair": "short", "hairColor": "#8a8a8a", "tone": "#e0b896", "shirt": "#15151a", "accessory": "glasses"}
+  },
+  {
+    "id": "seo",
+    "name": "서윤희",
+    "title": "형사단독 판사",
+    "age": 44,
+    "intro": "피고인의 삶 전체를 보려 하는 판사. 대신 거짓말은 끝까지 기억한다.",
+    "traits": ["사건의 사정과 맥락을 듣고 싶어 한다", "사람을 숫자처럼 다루는 말을 싫어한다", "앞뒤가 다른 말은 반드시 다시 묻는다"],
+    "speech": "차분하고 따뜻한 존댓말. 질문이 많고 '그렇다면 그때 피고인은 어떤 마음이었습니까'처럼 사람의 사정을 짚는다.",
+    "likes": ["사정", "가족", "생계", "반성", "재발 방지", "피해 회복", "동기", "맥락"],
+    "dislikes": ["범죄자", "인간쓰레기", "당연히", "뻔한"],
+    "appearance": "A Korean female judge in her mid-forties, shoulder-length black hair tied low, soft but sharp intelligent eyes, thin silver earrings, calm composed face, black judicial robe with a narrow dark-gold collar trim over a white blouse.",
+    "portrait": {"hair": "ponytail", "hairColor": "#1c1c1c", "tone": "#efcfb0", "shirt": "#15151a", "accessory": "none"}
+  },
+  {
+    "id": "baek",
+    "name": "백승호",
+    "title": "형사부 판사",
+    "age": 39,
+    "intro": "공대 출신 판사. 시간표와 숫자가 맞지 않으면 아무것도 믿지 않는다.",
+    "traits": ["시각 · 거리 · 수량 같은 구체적인 숫자를 좋아한다", "증거끼리 어긋나는 점을 짚으면 귀가 열린다", "두루뭉술한 일반론에는 바로 끼어든다"],
+    "speech": "빠르고 논리적인 말투. '그 시각이 정확히 몇 시입니까', '그 숫자의 근거는요?'처럼 구체를 캐묻는다.",
+    "likes": ["시각", "분", "거리", "수량", "기록", "모순", "타임라인", "로그", "영수증"],
+    "dislikes": ["아마", "대충", "느낌", "일반적으로"],
+    "appearance": "A Korean male judge in his late thirties, neat short black hair, thin metal-framed glasses, sharp analytical eyes, slight stubble, black judicial robe with a narrow dark-gold collar trim over a white shirt.",
+    "portrait": {"hair": "short", "hairColor": "#141414", "tone": "#e8c3a0", "shirt": "#15151a", "accessory": "glasses"}
+  },
+  {
+    "id": "go",
+    "name": "고정란",
+    "title": "수석부장판사",
+    "age": 58,
+    "intro": "법정의 품위를 무엇보다 중시한다. 무례한 변론은 내용과 상관없이 점수가 깎인다는 소문.",
+    "traits": ["정중하고 품격 있는 말씨를 높이 산다", "상대방을 깎아내리는 말을 싫어한다", "결론부터 말하는 변론을 좋아한다"],
+    "speech": "느리고 품위 있는 말투. '변론의 요지가 무엇입니까'처럼 결론을 재촉하고, 무례에는 단호하게 주의를 준다.",
+    "likes": ["존경하는 재판장님", "요지", "결론적으로", "정리하면", "존중"],
+    "dislikes": ["거짓말쟁이", "말도 안", "웃기", "어이없"],
+    "appearance": "A Korean female senior judge in her late fifties, short silver-streaked bob haircut, pearl stud earrings, dignified composed face with a faint commanding look, black judicial robe with a narrow dark-gold collar trim over a white blouse.",
+    "portrait": {"hair": "bob", "hairColor": "#6b6b6b", "tone": "#e6c2a2", "shirt": "#15151a", "accessory": "none"}
+  },
+  {
+    "id": "min",
+    "name": "민태오",
+    "title": "형사부 판사",
+    "age": 47,
+    "intro": "냉소적인 회의론자. 양쪽 모두 뭔가 숨긴다고 믿고 증인부터 의심한다.",
+    "traits": ["증인의 말을 증거로 뒷받침하면 믿는다", "증인 신문으로 끌어낸 진술을 높이 친다", "근거 없이 단정하는 말을 싫어한다"],
+    "speech": "느릿하고 비꼬는 듯한 말투. '정말 그렇습니까?', '그걸 어떻게 확신하죠?'처럼 되묻는다.",
+    "likes": ["진술", "증언", "신문", "뒷받침", "교차", "확인"],
+    "dislikes": ["확실히", "분명히", "틀림없이", "누가 봐도"],
+    "appearance": "A Korean male judge in his late forties, slightly messy dark hair with gray at the temples, tired skeptical half-lidded eyes, a wry expression, black judicial robe with a narrow dark-gold collar trim over a white shirt.",
+    "portrait": {"hair": "messy", "hairColor": "#2a2a2a", "tone": "#dcb592", "shirt": "#15151a", "accessory": "none"}
+  }
+]

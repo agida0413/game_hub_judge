@@ -1,0 +1,44 @@
+{
+  "prosecution": {
+    "smug": "/api/media/1380cbeaf4e4f15d3e55abb8",
+    "point": "/api/media/b488ec5ada5fc129229fe214",
+    "neutral": "/api/media/8a6da25e7e598c2a2255c6eb",
+    "stern": "/api/media/82f85269f22180faad364288",
+    "shaken": "/api/media/619b19f36e6c71a06e6edf92"
+  },
+  "defense": {
+    "neutral": "/api/media/8f551da5969b14b0ede0b11e",
+    "point": "/api/media/92fe829e4d9e1cf5b497bcff",
+    "stern": "/api/media/e494ba912638215cfc16a737",
+    "smug": "/api/media/cad0a2dbbcf7b4c06653424c",
+    "shaken": "/api/media/0fc13e8b9465580ce1855e08"
+  },
+  "scene": {
+    "court": "/api/media/65c36d965c5ae1bf2ef72db6"
+  },
+  "judge-jang": {
+    "neutral": "/api/media/3f712033ae996212595a5b65",
+    "stern": "/api/media/04fedd0c72a9123fd9e699c7",
+    "surprised": "/api/media/590365f16baae737e9bae39b"
+  },
+  "judge-seo": {
+    "neutral": "/api/media/3a5e5a508e31bd03b7544969",
+    "stern": "/api/media/3c59678422c7cabd92ed1e4c",
+    "surprised": "/api/media/fdbe846eb29f0acada655697"
+  },
+  "judge-baek": {
+    "neutral": "/api/media/c6956a1c8fa6195d208463cd",
+    "stern": "/api/media/b74f53e595514cde83c80c0b",
+    "surprised": "/api/media/81b6b39970417e6218c18c12"
+  },
+  "judge-go": {
+    "neutral": "/api/media/3ca65733d023b2f61c5f7eb0",
+    "stern": "/api/media/13a532e6071bd0fdfd0d1ea9",
+    "surprised": "/api/media/bf9b5c8909b913ee840f0430"
+  },
+  "judge-min": {
+    "neutral": "/api/media/35efcd48952a125f16f86352",
+    "stern": "/api/media/ea203ec58665fe8f69f545a8",
+    "surprised": "/api/media/a1990f563c3b9f517628cdf0"
+  }
+}

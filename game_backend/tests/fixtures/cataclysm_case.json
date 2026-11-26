@@ -1,0 +1,646 @@
+{
+ "id": "dawn-store-test",
+ "title": "새벽 세 시의 금고",
+ "tagline": "편의점 금고에서 사라진 280만 원 — 그날 밤 근무자는 한 명뿐이었다",
+ "difficulty": 2,
+ "prosecutionDifficulty": 2,
+ "defenseDifficulty": 3,
+ "tone": "dramatic",
+ "caseInsight": "금고가 열린 시각과 근무자가 계산대를 비운 시각이 정확히 겹치는지, 시간표를 나란히 놓고 보십시오.",
+ "category": "형사 (절도)",
+ "charge": "업무상횡령",
+ "defendant": "한지우 (24세, 편의점 야간 근무자)",
+ "complainant": "편의점 점주 오세창",
+ "summary": "새벽 3시, 가상의 해솔동 한 편의점 금고에서 현금 280만 원이 사라졌다. 그날 밤 혼자 근무한 한지우가 기소됐다.",
+ "facts": [
+  "금고 비밀번호는 점주와 야간 근무자만 안다",
+  "사건 당일 야간 근무자는 한지우 한 명이었다"
+ ],
+ "evidence": [
+  {
+   "id": "E1",
+   "name": "금고 개폐 기록",
+   "description": "새벽 3시 12분 금고가 열렸다가 3시 14분 닫힘",
+   "favors": "prosecution",
+   "aliases": [
+    "개폐 기록",
+    "금고 로그"
+   ],
+   "claims": {
+    "prosecution": "근무자만 비밀번호를 안다.",
+    "defense": "누가 열었는지는 기록에 없다."
+   }
+  },
+  {
+   "id": "E2",
+   "name": "근무 일지",
+   "description": "3시 5분~3시 25분 '창고 정리' 기재",
+   "favors": "defense",
+   "aliases": [
+    "일지",
+    "근무표"
+   ],
+   "claims": {
+    "prosecution": "스스로 쓴 일지는 믿을 수 없다.",
+    "defense": "그 시각 피고인은 창고에 있었다."
+   }
+  },
+  {
+   "id": "E3",
+   "name": "점주의 장부",
+   "description": "점주가 따로 적은 현금 장부 — 사건 전날 280만 원 '임시 인출' 메모",
+   "favors": "defense",
+   "aliases": [
+    "장부",
+    "현금 장부"
+   ],
+   "claims": {
+    "prosecution": "메모는 사후에 쓴 것일 수 있다.",
+    "defense": "돈은 이미 점주가 꺼내 갔다."
+   }
+  },
+  {
+   "id": "E4",
+   "name": "창고 CCTV 캡처",
+   "description": "3시 10분 창고 안 사람 그림자",
+   "favors": "neutral",
+   "aliases": [
+    "창고 캡처",
+    "그림자 사진"
+   ],
+   "claims": {
+    "prosecution": "얼굴이 보이지 않는다.",
+    "defense": "그 시각 창고에 사람이 있었다."
+   }
+  },
+  {
+   "id": "E5",
+   "name": "피고인 계좌 입금 내역",
+   "description": "사건 다음 날 피고인 계좌에 150만 원 입금",
+   "favors": "prosecution",
+   "aliases": [
+    "입금 내역",
+    "계좌"
+   ],
+   "claims": {
+    "prosecution": "훔친 돈을 입금했다.",
+    "defense": "월급과 별도의 적금 해지금이다."
+   }
+  },
+  {
+   "id": "E6",
+   "name": "병원 영수증",
+   "description": "피고인 어머니의 투석 치료비 영수증",
+   "favors": "defense",
+   "aliases": [
+    "병원비",
+    "투석 영수증"
+   ],
+   "claims": {
+    "prosecution": "돈이 급했다는 동기다.",
+    "defense": "적금을 깬 이유가 여기 있다."
+   }
+  },
+  {
+   "id": "E7",
+   "name": "점주의 사채 독촉 문자",
+   "description": "점주에게 온 '이번 주까지 280' 독촉 문자",
+   "favors": "defense",
+   "hidden": true,
+   "aliases": [
+    "독촉 문자",
+    "사채 문자"
+   ],
+   "claims": {
+    "prosecution": "사건과 무관하다.",
+    "defense": "점주가 돈이 필요했다."
+   }
+  }
+ ],
+ "keywords": {
+  "prosecution": [
+   "비밀번호",
+   "입금",
+   "혼자"
+  ],
+  "defense": [
+   "장부",
+   "창고",
+   "독촉"
+  ]
+ },
+ "opponentLines": {
+  "prosecution": [
+   "비밀번호를 아는 사람은 둘뿐입니다.",
+   "다음 날 입금이 모든 걸 말해 줍니다.",
+   "근무자는 혼자였습니다."
+  ],
+  "defense": [
+   "돈은 그 전에 이미 없었습니다.",
+   "피고인은 창고에 있었습니다.",
+   "점주의 장부를 보십시오."
+  ]
+ },
+ "sentences": {
+  "guilty": "피고인을 징역 8월에 집행유예 2년에 처한다.",
+  "notGuilty": "피고인은 무죄."
+ },
+ "codename": "2026고단301",
+ "location": "가상의 해솔동 24시 편의점",
+ "occurredAt": "2026년 3월 4일 새벽 3시",
+ "briefing": [
+  {
+   "title": "사라진 돈",
+   "body": "점주는 아침에 금고가 비어 있는 것을 발견했다.\n\n야간 근무자는 한 명이었다."
+  }
+ ],
+ "characters": [
+  {
+   "id": "c1",
+   "name": "한지우",
+   "role": "피고인",
+   "age": 24,
+   "occupation": "편의점 야간 근무자",
+   "description": "어머니 병원비를 홀로 대는 대학 휴학생."
+  },
+  {
+   "id": "c2",
+   "name": "오세창",
+   "role": "고소인",
+   "age": 51,
+   "occupation": "편의점 점주",
+   "description": "가게를 세 곳 운영한다."
+  },
+  {
+   "id": "c3",
+   "name": "문경태",
+   "role": "증인",
+   "age": 63,
+   "occupation": "건물 경비원",
+   "description": "새벽 순찰을 돈다."
+  },
+  {
+   "id": "c4",
+   "name": "서유나",
+   "role": "증인",
+   "age": 29,
+   "occupation": "주간 근무자",
+   "description": "아침 교대 근무자."
+  },
+  {
+   "id": "c5",
+   "name": "강도윤",
+   "role": "증인",
+   "age": 35,
+   "occupation": "택배 기사",
+   "description": "새벽 물류를 내려놓는다."
+  }
+ ],
+ "timeline": [
+  {
+   "time": "03:05",
+   "event": "근무자가 창고로 들어감",
+   "evidenceId": "E2"
+  },
+  {
+   "time": "03:12",
+   "event": "금고가 열림",
+   "evidenceId": "E1"
+  },
+  {
+   "time": "다음 날",
+   "event": "피고인 계좌 입금",
+   "evidenceId": "E5"
+  },
+  {
+   "time": "전날 밤",
+   "event": "점주에게 문자가 옴",
+   "evidenceId": "E7"
+  }
+ ],
+ "witnesses": [
+  {
+   "id": "W1",
+   "characterId": "c2",
+   "persona": "짜증 섞인 말투",
+   "opening": "제 가게 돈입니다.",
+   "knowledge": "금고 비밀번호를 안다.",
+   "secrets": [
+    {
+     "id": "S1",
+     "triggers": [
+      "빚",
+      "사채",
+      "독촉"
+     ],
+     "answer": "…빚 독촉을 받고 있던 건 맞습니다.",
+     "unlocks": "E7",
+     "hint": "점주에게 빚에 대해 물어보세요",
+     "present": [
+      "E3"
+     ]
+    }
+   ],
+   "fallback": [
+    "모르겠습니다.",
+    "기억 안 납니다."
+   ]
+  },
+  {
+   "id": "W2",
+   "characterId": "c3",
+   "persona": "느릿한 말투",
+   "opening": "순찰 돌던 중이었소.",
+   "knowledge": "3시쯤 점주 차를 봤다.",
+   "fallback": [
+    "글쎄올시다.",
+    "잘 모르겠소."
+   ]
+  },
+  {
+   "id": "W3",
+   "characterId": "c4",
+   "persona": "조심스러운 말투",
+   "opening": "아침에 처음 발견했어요.",
+   "knowledge": "아침 금고 상태.",
+   "fallback": [
+    "잘 모르겠어요.",
+    "기억이 안 나요."
+   ]
+  }
+ ],
+ "truth": {
+  "title": "금고를 연 사람",
+  "body": "점주가 사채를 갚으려 전날 돈을 꺼냈고, 근무자에게 덮어씌웠다."
+ },
+ "investigation": {
+  "hours": 16,
+  "intro": "재판까지 남은 시간은 16시간. 편의점과 그 주변을 돌아볼 수 있다.",
+  "maxSubpoena": 2,
+  "locations": [
+   {
+    "id": "L1",
+    "name": "편의점 사무실",
+    "description": "금고와 책상이 있는 좁은 방",
+    "hours": 3,
+    "photo": {
+     "type": "photo",
+     "prompt": "cramped office with a safe",
+     "hotspots": [
+      {
+       "id": "C1",
+       "x": 20,
+       "y": 30,
+       "r": 6,
+       "label": "책상 서랍 속 장부",
+       "note": "점주가 따로 쓰는 현금 장부다."
+      },
+      {
+       "id": "C2",
+       "x": 70,
+       "y": 60,
+       "r": 5,
+       "label": "휴지통의 독촉 봉투",
+       "note": "'최종 독촉'이라 찍힌 봉투가 구겨져 있다."
+      }
+     ]
+    },
+    "clues": [
+     {
+      "id": "C1",
+      "evidenceId": "E3",
+      "acquire": [
+       {
+        "id": "warrant",
+        "label": "압수수색 영장을 받아 정식으로 압수",
+        "hours": 4,
+        "legal": true,
+        "note": "확실하지만 시간이 든다"
+       },
+       {
+        "id": "snap",
+        "label": "점주가 없을 때 몰래 사진을 찍는다",
+        "hours": 0,
+        "legal": false,
+        "note": "법정에서 배제될 수 있다"
+       }
+      ],
+      "tool": "search",
+      "surface": "책상 맨 아래 서랍만 자물쇠가 새것이다",
+      "reveal": "서랍 이중 바닥 밑에 테이프로 붙여 둔 현금 장부"
+     },
+     {
+      "id": "C2",
+      "unlocks": [
+       "L3"
+      ],
+      "moral": true
+     }
+    ]
+   },
+   {
+    "id": "L2",
+    "name": "창고",
+    "description": "박스가 쌓인 창고",
+    "hours": 3,
+    "photo": {
+     "type": "photo",
+     "prompt": "storage room",
+     "hotspots": [
+      {
+       "id": "C3",
+       "x": 40,
+       "y": 40,
+       "r": 6,
+       "label": "선반 위 CCTV",
+       "note": "창고를 비추는 소형 카메라."
+      },
+      {
+       "id": "C4",
+       "x": 80,
+       "y": 20,
+       "r": 5,
+       "label": "본사 정산 메일 출력물",
+       "note": "본사가 전날 장부 인출 내역을 확인했다는 메일."
+      }
+     ]
+    },
+    "clues": [
+     {
+      "id": "C3",
+      "evidenceId": "E4",
+      "tool": "light",
+      "surface": "선반 꼭대기 박스 사이가 유난히 어둡다",
+      "reveal": "박스 틈에 숨겨 둔 소형 CCTV — 녹화 중 불빛이 깜빡인다",
+      "expires": 7,
+      "gone": "창고 선반은 이미 깨끗이 정리돼 있었다."
+     },
+     {
+      "id": "C4",
+      "cures": [
+       "E3"
+      ],
+      "tool": "search",
+      "surface": "본사 로고가 찍힌 상자가 다시 봉해져 있다",
+      "reveal": "상자 안 본사 정산 메일 출력물"
+     }
+    ]
+   },
+   {
+    "id": "L3",
+    "name": "피고인의 원룸",
+    "description": "피고인이 사는 반지하 원룸",
+    "hours": 4,
+    "locked": "들어갈 명분이 없다",
+    "photo": {
+     "type": "photo",
+     "prompt": "small basement studio",
+     "hotspots": [
+      {
+       "id": "C5",
+       "x": 50,
+       "y": 50,
+       "r": 6,
+       "label": "통장 사본",
+       "note": "다음 날 150만 원 입금."
+      },
+      {
+       "id": "C6",
+       "x": 30,
+       "y": 70,
+       "r": 5,
+       "label": "냉장고에 붙은 영수증",
+       "note": "투석 치료비 영수증."
+      }
+     ]
+    },
+    "clues": [
+     {
+      "id": "C5",
+      "evidenceId": "E5",
+      "unlocks": [
+       "Q3"
+      ],
+      "tool": "search",
+      "surface": "매트리스 한쪽이 불룩하다",
+      "reveal": "매트리스 밑에 넣어 둔 통장 사본"
+     },
+     {
+      "id": "C6",
+      "evidenceId": "E6",
+      "acquire": [
+       {
+        "id": "consent",
+        "label": "피고인의 동의를 받아 제출받는다",
+        "hours": 2,
+        "legal": true
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "interviews": [
+   {
+    "witnessId": "W1",
+    "greeting": "바쁘니까 짧게 합시다.",
+    "knows": "금고 비밀번호를 아는 두 사람 중 하나. 사건 전날 밤 가게에 들렀다.",
+    "topics": [
+     {
+      "id": "Q1",
+      "question": "금고 비밀번호는 누가 압니까?",
+      "answer": "나랑 야간 근무자요.",
+      "hours": 1
+     },
+     {
+      "id": "Q2",
+      "question": "피고인 집에 가 본 적 있습니까?",
+      "answer": "주소는 알죠. 이력서에 있으니까.",
+      "hours": 1,
+      "unlocks": [
+       "L3"
+      ]
+     },
+     {
+      "id": "Q3",
+      "question": "입금 내역 얘기를 들었습니까?",
+      "answer": "그 돈이 증거 아닙니까.",
+      "hours": 1,
+      "locked": true
+     }
+    ]
+   },
+   {
+    "witnessId": "W2",
+    "greeting": "순찰 얘기라면 하지요.",
+    "knows": "새벽 3시쯤 점주의 차를 봤다.",
+    "topics": [
+     {
+      "id": "Q4",
+      "question": "그날 새벽 뭘 보셨습니까?",
+      "answer": "3시쯤 사장 차가 뒷골목에 서 있었소.",
+      "hours": 1
+     },
+     {
+      "id": "Q5",
+      "question": "피고인은 어떤 사람입니까?",
+      "answer": "어머니 병원비 때문에 밤낮없이 일하는 아이요.",
+      "hours": 1,
+      "moral": true
+     }
+    ]
+   },
+   {
+    "witnessId": "W3",
+    "greeting": "아, 그 일 때문에요?",
+    "knows": "아침에 금고가 비어 있었다.",
+    "topics": [
+     {
+      "id": "Q6",
+      "question": "아침 금고 상태는?",
+      "answer": "문은 닫혀 있었는데 비어 있었어요.",
+      "hours": 1
+     }
+    ]
+   }
+  ]
+ },
+ "jury": [
+  {
+   "id": "J1",
+   "name": "박정숙",
+   "age": 61,
+   "occupation": "퇴직 교사",
+   "archetype": "principle",
+   "lean": 0,
+   "values": [
+    "절차",
+    "기록"
+   ],
+   "quote": "법은 법이에요."
+  },
+  {
+   "id": "J2",
+   "name": "이민재",
+   "age": 33,
+   "occupation": "간호사",
+   "archetype": "empathy",
+   "lean": 10,
+   "values": [
+    "어머니",
+    "병원비"
+   ],
+   "quote": "사정을 들어봐야죠."
+  },
+  {
+   "id": "J3",
+   "name": "최영호",
+   "age": 48,
+   "occupation": "자영업자",
+   "archetype": "victim",
+   "lean": -15,
+   "values": [
+    "가게",
+    "손해"
+   ],
+   "quote": "가게 주인 입장도 생각해야죠."
+  },
+  {
+   "id": "J4",
+   "name": "김하늘",
+   "age": 27,
+   "occupation": "데이터 분석가",
+   "archetype": "evidence",
+   "lean": 0,
+   "values": [
+    "장부",
+    "기록"
+   ],
+   "quote": "숫자를 보여 주세요."
+  },
+  {
+   "id": "J5",
+   "name": "정우성",
+   "age": 55,
+   "occupation": "보험 조사관",
+   "archetype": "skeptic",
+   "lean": -5,
+   "values": [
+    "시각",
+    "모순"
+   ],
+   "quote": "다들 뭔가 숨기죠."
+  }
+ ],
+ "dilemma": {
+  "premise": "피고인은 돈을 훔치지 않았지만, 어머니 병원비 때문에 점주에게 가불을 부탁했다 거절당한 적이 있다.",
+  "question": "피고인의 사정을 법정에 드러낼 것인가?",
+  "choices": {
+   "defense": [
+    {
+     "id": "reveal",
+     "label": "사정을 드러낸다",
+     "description": "어머니 병원비 사정을 밝힌다 — 동기가 드러나는 위험",
+     "jury": {
+      "empathy": 15,
+      "victim": -5
+     },
+     "edge": -2
+    },
+    {
+     "id": "facts",
+     "label": "사실만 다툰다",
+     "description": "동기는 말하지 않고 시간표만 다툰다",
+     "jury": {
+      "evidence": 8,
+      "empathy": -6
+     },
+     "edge": 1
+    }
+   ],
+   "prosecution": [
+    {
+     "id": "full",
+     "label": "엄정하게 구형한다",
+     "description": "사정과 무관하게 법대로",
+     "jury": {
+      "principle": 8,
+      "empathy": -10
+     },
+     "edge": 1
+    },
+    {
+     "id": "mercy",
+     "label": "정상참작을 구한다",
+     "description": "유죄를 다투되 선처를 구한다",
+     "jury": {
+      "empathy": 10,
+      "victim": -4
+     },
+     "edge": -1,
+     "sentences": {
+      "guilty": "피고인에 대한 형의 선고를 유예한다."
+     }
+    }
+   ]
+  },
+  "epilogues": {
+   "reveal": {
+    "guilty": "5년 뒤, 지우는 출소 후 간호조무사가 됐다.",
+    "notGuilty": "5년 뒤, 지우는 복학해 졸업했다. 어머니는 이식 수술을 받았다."
+   },
+   "facts": {
+    "guilty": "5년 뒤에도 지우는 그날을 말하지 않는다.",
+    "notGuilty": "5년 뒤, 지우는 아무도 모르게 다른 동네로 이사했다."
+   },
+   "full": {
+    "guilty": "5년 뒤, 지우의 어머니는 홀로 투석을 다닌다.",
+    "notGuilty": "5년 뒤, 점주의 사채 사건이 따로 터졌다."
+   },
+   "mercy": {
+    "guilty": "5년 뒤, 지우는 선처를 잊지 않고 봉사를 다닌다.",
+    "notGuilty": "5년 뒤, 지우는 검사에게 감사 편지를 보냈다."
+   }
+  }
+ }
+}

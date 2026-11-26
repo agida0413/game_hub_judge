@@ -1,0 +1,15 @@
+# 사건 배치 서비스 — 웹 서버 없이 CronJob · CLI 로 실행
+pydantic>=2.14,<3
+python-dotenv>=1.2,<2
+asyncpg>=0.30,<1
+# 이벤트 버스 (Redis Pub/Sub)
+redis>=8.1,<9
+# 사진 변환 (WebP · 크기 조정)
+Pillow>=13,<14
+# 이미지 모델 (MEDIA_PROVIDER=gemini) · 사건 생성기 (구현 예정)
+google-genai>=3.4,<4
+# 사건 글 생성 (CASE_GENERATOR_PROVIDER=claude — 크레딧 소진 시 Gemini 로 자동 전환)
+anthropic>=1.0,<2
+# 미디어 파일 S3 저장 (MEDIA_STORAGE=s3)
+boto3>=1.35,<2
+tzdata

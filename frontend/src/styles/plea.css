@@ -1,0 +1,392 @@
+/* ==========================================================================
+   변론서 (court/ArgueSheet.jsx) · 증인석 (court/Testimony.jsx WitnessDeck)
+   — 한눈에: 질문(접힘) → 입력칸(주인공) → 증거 한 줄 → 점검 한 줄 + 문장 도우미 → 제출
+   ========================================================================== */
+
+/* ---------------------------------------------------------------- 변론서 */
+.plea-backdrop { position: fixed; inset: 0; z-index: 19; background: rgba(5, 4, 3, 0.62); backdrop-filter: blur(2px); animation: fadeUp 0.25s both; }
+.plea {
+  position: fixed; z-index: 20; left: 50%; bottom: 0; transform: translateX(-50%);
+  width: min(880px, 100%); height: min(780px, calc(100dvh - 28px));
+  display: flex; flex-direction: column; gap: 10px; overflow: hidden;
+  padding: 16px 22px calc(14px + env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, #f4eddd, #e7dbc2); color: var(--ink);
+  border-radius: 14px 14px 0 0; border-top: 4px solid var(--brass);
+  box-shadow: 0 -24px 70px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  animation: sheet-up 0.28s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.plea > * { flex: none; }
+/* 태블릿(iPad) 키보드 — 아래에 붙은 시트가 키보드 밑으로 들어가 입력칸 아래 · '변론 제출' 이 가려졌다 → 보이는 높이 안에 (휴대폰 규칙은 아래 @media 가 덮는다) */
+.plea.kb { top: var(--vvtop, 0px); bottom: auto; height: min(780px, var(--vvh, 100dvh)); }
+.plea .icon-btn { color: var(--ink); }
+
+.plea-head { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.plea-round { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-family: var(--serif); font-size: 14px; font-weight: 900;
+  color: #fff; background: radial-gradient(circle at 35% 30%, #8a6a3a, #3b2a15); box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3), inset 0 0 0 2px rgba(255, 230, 170, 0.5); }
+.plea-title { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.plea-title b { font-family: var(--serif); font-size: 21px; line-height: 1.25; }
+.plea-title small { font-size: 12.5px; color: var(--ink-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.plea-timer { flex: none; font-variant-numeric: tabular-nums; font-weight: 800; font-size: 13px; padding: 3px 9px; border-radius: 999px; background: rgba(184, 134, 11, 0.16); color: #8a6208; }
+.plea-timer.low { background: rgba(192, 57, 43, 0.16); color: #b3261e; animation: credShake 0.5s ease-in-out 2; }
+
+/* ① 재판장의 질문 — 두 줄로 접힘 */
+.plea-q { display: grid; gap: 6px; padding: 8px 12px; border-left: 4px solid var(--seal); border-radius: 4px 10px 10px 4px; background: rgba(255, 250, 238, 0.75); box-shadow: 0 1px 0 rgba(43, 33, 24, 0.08); }
+.plea-q.no-issue { border-left-color: rgba(43, 33, 24, 0.3); padding-block: 6px; }
+.plea-q-main { all: unset; box-sizing: border-box; display: grid; gap: 3px; cursor: pointer; border-radius: 4px; }
+.plea-q-main:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+.plea-q-label { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11.5px; font-weight: 900; letter-spacing: 0.08em; color: var(--seal); }
+.plea-q-label i { font-style: normal; font-weight: 700; letter-spacing: 0; color: var(--ink-sub); }
+.plea-q-text { font-family: var(--serif); font-weight: 700; font-size: 15.5px; line-height: 1.55; color: var(--ink);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.plea-q.open .plea-q-text { display: block; max-height: 30dvh; overflow-y: auto; }
+.plea-q .cite-mark.ev-name-mark { color: #7a2a1c; background: rgba(193, 68, 46, 0.1); box-shadow: inset 0 -2px 0 rgba(193, 68, 46, 0.55); }
+.plea-q-more { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.plea-link { border: 0; background: none; padding: 2px 0; font-size: 12.5px; font-weight: 800; color: #8a2f1e; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.plea-said { margin: 0; max-height: 22dvh; overflow-y: auto; padding: 8px 10px; border-radius: 6px; background: rgba(43, 33, 24, 0.06); font-family: var(--serif); font-size: 13.5px; line-height: 1.6; color: var(--ink-sub); }
+
+/* ② 입력칸 — 남는 높이 전부 */
+.plea .plea-input.evt { flex: 1 1 auto; min-height: 120px; display: flex; flex-direction: column; }
+.plea .plea-input > textarea { flex: 1 1 auto; min-height: 0; width: 100%; resize: none; margin: 0; padding: 14px 16px; border-radius: 10px; border: 1px solid rgba(43, 33, 24, 0.28); outline: none;
+  font-family: var(--serif); font-size: 16.5px; line-height: 1.75; color: var(--ink); box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.06); }
+.plea .plea-input > textarea::placeholder { color: #9b8a72; }
+.plea .plea-input > textarea:focus { border-color: var(--brass); box-shadow: 0 0 0 3px rgba(201, 162, 94, 0.3); }
+.plea .plea-input .evt-back { background: #fffaf0; }
+
+/* ③ 증거 칩 — 한 줄 가로 스크롤 (끝이 흐려져 더 있다는 걸 알린다) */
+.plea-ev { display: flex; gap: 6px; margin: 0 -4px; padding: 3px 24px 3px 4px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; scroll-snap-type: x proximity;
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
+.plea-ev::-webkit-scrollbar { display: none; }
+.plea-chip { flex: none; display: inline-flex; align-items: center; gap: 5px; max-width: 220px; min-height: 36px; padding: 6px 12px; border-radius: 999px; scroll-snap-align: start;
+  border: 1px solid rgba(43, 33, 24, 0.28); background: rgba(255, 252, 242, 0.9); color: var(--ink); font-size: 13px; font-weight: 700; cursor: pointer; transition: background 0.15s, border-color 0.15s; }
+.plea-chip span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (hover: hover) { .plea-chip:hover { border-color: rgba(43, 33, 24, 0.55); } }
+.plea-chip.tone-mine { border-color: rgba(47, 110, 70, 0.5); }
+.plea-chip.target:not(.on) { border: 1.5px dashed rgba(138, 47, 30, 0.75); }
+.plea-chip.on { background: linear-gradient(180deg, #f6dfa0, #e8c779); border-color: #b8873e; box-shadow: 0 2px 6px rgba(184, 135, 62, 0.35); }
+.plea-chip i { font-style: normal; font-size: 11px; font-weight: 900; color: #fff; background: #7a5520; border-radius: 999px; padding: 0 6px; animation: pop 0.2s ease-out; }
+.plea-chip-tag { flex: none; font-style: normal; font-size: 10px; font-weight: 900; padding: 1px 6px; border-radius: 6px; color: #8a2f1e; background: rgba(138, 47, 30, 0.1); }
+.plea-chip-tag.new { color: #1d5b3a; background: rgba(47, 138, 87, 0.15); }
+
+/* ④ 점검 한 줄 + 문장 도우미 */
+.plea-tools { display: flex; align-items: stretch; gap: 8px; position: relative; z-index: 2; }
+.plea-check { flex: 1; min-width: 0; position: relative; display: flex; }
+.plea-status { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; overflow: hidden; white-space: nowrap; padding: 7px 10px; border-radius: 8px;
+  border: 1px solid rgba(43, 33, 24, 0.18); background: rgba(255, 252, 242, 0.55); color: var(--ink-sub); font-size: 12.5px; font-weight: 700; text-align: left; cursor: pointer; }
+.plea-status span.ok { color: #2f7a4f; }
+.plea-status span.warn { color: #a8621a; }
+.plea-status span.bad { color: #b3261e; }
+.plea-status.idle span { opacity: 0.6; }
+.plea-status i { margin-left: auto; font-style: normal; color: var(--ink-sub); opacity: 0.7; }
+.plea-check-list { position: absolute; left: 0; right: 0; bottom: calc(100% + 6px); list-style: none; margin: 0; padding: 10px 12px; display: grid; gap: 8px;
+  background: #fffaf0; border: 1px solid rgba(43, 33, 24, 0.25); border-radius: 10px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25); animation: fadeUp 0.18s both; }
+.plea-check-list li { display: grid; gap: 1px; font-size: 13px; }
+.plea-check-list li b { color: var(--ink); }
+.plea-check-list li.ok b { color: #2f7a4f; }
+.plea-check-list li.warn b { color: #a8621a; }
+.plea-check-list li.bad b { color: #b3261e; }
+.plea-check-list li small { font-size: 12px; color: var(--ink-sub); line-height: 1.45; }
+.plea-check-list li.note { padding-top: 6px; border-top: 1px dashed rgba(43, 33, 24, 0.2); }
+.plea-helper-btn { flex: none; padding: 7px 12px; border-radius: 8px; border: 1px solid rgba(138, 98, 40, 0.55); background: rgba(201, 162, 94, 0.2); color: #5a3d14;
+  font-size: 13px; font-weight: 800; white-space: nowrap; cursor: pointer; }
+.plea-helper-btn:hover { background: rgba(201, 162, 94, 0.32); }
+
+/* ⑤ 글자 수 · 제출 */
+.plea-foot { display: flex; align-items: center; gap: 12px; }
+.plea-count { font-size: 13px; color: var(--ink-sub); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.plea-count small { opacity: 0.7; }
+.plea .plea-submit { margin-left: auto; min-width: 220px; padding: 12px 22px; font-size: 16px; }
+
+/* 최후의 변론 */
+.plea.final { border-top-color: var(--seal); background: linear-gradient(180deg, #f7e8d0, #e9d3ad); }
+.plea.final .plea-round { background: radial-gradient(circle at 35% 30%, #d0543b, #6a1c10); animation: finalPulse 1.6s ease-in-out infinite; }
+.plea.final .plea-title b { color: #7a1d10; letter-spacing: 0.06em; }
+.plea.final .plea-submit { background: linear-gradient(180deg, #c1442e, #8a2414); border-color: #6a1c10; color: #fff; }
+
+/* 문장 도우미 — 변론서 안에서 아래로부터 */
+.plea-helper-scrim { position: absolute; inset: 0; z-index: 4; background: rgba(30, 22, 14, 0.35); animation: fadeUp 0.2s both; }
+.plea-helper { position: absolute; left: 0; right: 0; bottom: 0; z-index: 5; max-height: 80%; overflow-y: auto; overscroll-behavior: contain; display: grid; gap: 12px;
+  padding: 0 18px calc(16px + env(safe-area-inset-bottom)); background: #fbf6ea; border-radius: 16px 16px 0 0; box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.3);
+  animation: helperUp 0.24s cubic-bezier(0.2, 0.9, 0.3, 1); }
+@keyframes helperUp { from { transform: translateY(40px); opacity: 0; } }
+.plea-helper > header { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; padding: 14px 0 8px; background: #fbf6ea; border-bottom: 1px solid rgba(43, 33, 24, 0.1); }
+.plea-helper > header b { font-family: var(--serif); font-size: 17px; }
+.plea-helper > header small { order: 3; flex-basis: 100%; font-size: 12px; color: var(--ink-sub); }
+.plea-helper > header .icon-btn { margin-left: auto; }
+.plea-helper .ab { display: grid; gap: 14px; }
+.plea-helper .ab-row { display: grid; gap: 6px; }
+.plea-helper .ab-label { margin: 0; font-size: 12.5px; font-weight: 800; color: var(--ink); opacity: 1; }
+.plea-helper .ab-label small { margin-left: 4px; font-weight: 600; color: var(--ink-sub); }
+.plea-helper .ab-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.plea-helper .ab-chip { display: inline-flex; align-items: center; gap: 4px; padding: 6px 11px; border-radius: 999px; font-size: 12.5px; border: 1px solid rgba(43, 33, 24, 0.28);
+  background: #fffdf6; color: var(--ink); cursor: pointer; }
+.plea-helper .ab-chip.on { background: #f1d999; border-color: #b8873e; font-weight: 800; }
+.plea-helper .ab-chip i { font-style: normal; display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; background: #7a5520; color: #fff; font-size: 10px; }
+.plea-helper .ab-frames { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 8px; }
+.plea-helper .ab-frame { display: grid; gap: 4px; text-align: left; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(43, 33, 24, 0.22); background: #fffdf6; color: var(--ink); cursor: pointer;
+  transition: border-color 0.15s, transform 0.12s; }
+@media (hover: hover) { .plea-helper .ab-frame:hover { border-color: #b8873e; transform: translateY(-1px); } }
+.plea-helper .ab-frame.rec { border-color: #b8873e; box-shadow: inset 0 0 0 1px #b8873e; background: #fff6df; }
+.ab-frame-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.ab-frame-head b { font-size: 14px; }
+.ab-frame-head small { font-size: 11.5px; color: var(--ink-sub); }
+.ab-frame-head em { font-style: normal; font-size: 10px; font-weight: 900; padding: 1px 5px; border-radius: 4px; background: #b8873e; color: #fff; }
+.ab-frame-text { font-family: var(--serif); font-size: 12.5px; line-height: 1.5; color: var(--ink-sub); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* 가로로 든 휴대폰(세로 ≤500)도 같은 한 장 — PC 시트(높이 100dvh-28px) 그대로면 머리 · 질문 · 입력칸 · 증거 줄에 밀려 '변론 제출' 버튼이 시트 아래로 잘려 낼 수 없었다 */
+@media (max-width: 640px), (max-height: 500px) and (orientation: landscape) {
+  /* 휴대폰 — 화면 전체 한 장. 키보드가 열리면 시각 뷰포트 높이로 (--vvh · --vvtop 은 ArgueSheet 가 넣는다) */
+  .plea { left: 0; right: 0; top: var(--vvtop, 0px); bottom: auto; transform: none; width: 100%; height: var(--vvh, 100dvh); z-index: 60; gap: 8px;
+    padding: calc(8px + env(safe-area-inset-top)) 12px calc(10px + env(safe-area-inset-bottom)); border-radius: 0; border-top-width: 3px; animation: plea-in 0.22s ease-out; }
+  @keyframes plea-in { from { opacity: 0; transform: translateY(14px); } }
+  .plea-head { gap: 10px; }
+  .plea-round { width: 34px; height: 34px; font-size: 12px; }
+  .plea-title b { font-size: 17px; }
+  .plea-title small { font-size: 11.5px; }
+  .plea-q { padding: 7px 10px; }
+  .plea-q-text { font-size: 14.5px; line-height: 1.5; }
+  .plea .plea-input.evt { min-height: 96px; }
+  .plea .plea-input > textarea { padding: 12px; font-size: 16px; line-height: 1.65; }   /* 16px — iOS 가 입력칸을 확대하지 않게 */
+  .plea-chip { min-height: 34px; padding: 5px 11px; font-size: 12.5px; max-width: 64vw; }
+  .plea-status { gap: 8px; font-size: 12px; padding: 7px 9px; }
+  .plea-helper-btn { padding: 7px 10px; font-size: 12.5px; }
+  .plea .plea-submit { flex: 1; min-width: 0; padding: 13px 12px; }
+  .plea .kbd-only { display: none; }
+  .plea-helper { max-height: 88%; padding-inline: 14px; }
+  .plea-helper .ab-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .plea-helper .ab-chip { flex: none; }
+  /* 키보드가 열렸을 때 — 머리 · 질문을 한 줄로 줄여 입력칸 자리를 만든다 */
+  .plea.kb { gap: 6px; padding-top: 6px; padding-bottom: 6px; }
+  .plea.kb .plea-round, .plea.kb .plea-title small { display: none; }
+  .plea.kb .plea-title b { font-size: 15px; }
+  .plea.kb .plea-q-text { -webkit-line-clamp: 1; }
+  .plea.kb .plea-q-label { display: none; }
+  .plea.kb .plea-submit { padding: 9px 12px; }
+}
+
+/* ---------------------------------------------------------------- 증인석 */
+.commands { grid-template-columns: minmax(0, 1fr); }   /* 긴 증언 한 줄이 명령 줄을 화면 밖으로 밀지 않게 */
+.wx { width: 100%; min-width: 0; max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; animation: rise 0.25s ease-out; }
+.wx-head { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.wx-head .portrait { flex: none; border-radius: 50%; overflow: hidden; }
+.wx-who { min-width: 0; display: grid; line-height: 1.25; }
+.wx-who b { font-family: var(--serif); font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wx-who small { font-size: 11px; color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wx-cred { flex: none; margin-left: auto; display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--line-2); background: rgba(255, 255, 255, 0.04); font-size: 11px; }
+.wx-cred small { color: var(--faint); }
+.wx-cred i { position: relative; width: 68px; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.12); overflow: hidden; }
+.wx-cred em { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, #7fbf8f, #c9e0a8); transition: width 0.6s ease; }
+.wx-cred.mid em { background: linear-gradient(90deg, #d9a441, #f0c76a); }
+.wx-cred.low em { background: linear-gradient(90deg, #b3261e, #e0544a); }
+.wx-cred b { min-width: 20px; font-size: 12.5px; font-variant-numeric: tabular-nums; color: var(--paper); }
+.wx-mood { font-size: 10.5px; padding: 0 6px; border-radius: 8px; background: rgba(127, 127, 127, 0.2); white-space: nowrap; }
+.wx-mood.m-nervous { background: rgba(230, 160, 40, 0.25); }
+.wx-mood.m-defensive { background: rgba(70, 120, 200, 0.25); }
+.wx-mood.m-evasive { background: rgba(150, 90, 190, 0.25); }
+.wx-mood.m-breaking { background: rgba(192, 57, 43, 0.35); animation: credShake 0.5s ease-in-out 2; }
+.wx-left { flex: none; display: inline-flex; align-items: baseline; gap: 4px; padding: 3px 10px; border-radius: 999px; border: 1px solid rgba(201, 162, 94, 0.55); background: rgba(201, 162, 94, 0.12); }
+.wx-left small { font-size: 11px; color: var(--brass-2); }
+.wx-left b { font-size: 15px; color: var(--brass-2); font-variant-numeric: tabular-nums; }
+.wx-left.out { border-color: rgba(193, 68, 46, 0.55); background: rgba(193, 68, 46, 0.12); }
+.wx-left.out small, .wx-left.out b { color: #ff9f86; }
+.wx-leave { flex: none; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line-2); background: transparent; color: var(--sub); font-size: 13px; font-weight: 700; cursor: pointer; }
+.wx-leave:hover { border-color: var(--brass); color: var(--brass-2); }
+
+.wx-hint { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; background: rgba(243, 201, 105, 0.1); border: 1px solid rgba(243, 201, 105, 0.45);
+  font-size: 12.5px; line-height: 1.45; color: #f3e2b8; animation: fadeUp 0.25s both; }
+.wx-hint b { color: #fff3d1; }
+.wx-hint em { font-style: normal; font-weight: 800; color: #f3c969; }
+.wx-hint button { flex: none; margin-left: auto; padding: 6px 11px; border: 0; border-radius: 6px; background: #f3c969; color: #1a1408; font-size: 12px; font-weight: 800; cursor: pointer; }
+
+.wx-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; max-height: min(34vh, 300px); overflow-y: auto; overscroll-behavior: contain; }
+.wx-list li { border-radius: 8px; border: 1px solid transparent; background: rgba(255, 255, 255, 0.045); transition: background 0.15s, border-color 0.15s; }
+@media (hover: hover) { .wx-list li:hover { background: rgba(255, 255, 255, 0.07); } }
+.wx-list li.wavering { border-color: rgba(240, 163, 94, 0.5); }
+.wx-list li.open { border-color: rgba(243, 201, 105, 0.55); background: rgba(255, 255, 255, 0.075); }
+.wx-stmt { all: unset; box-sizing: border-box; width: 100%; display: flex; align-items: center; gap: 8px; padding: 9px 10px; cursor: pointer; border-radius: 8px; }
+.wx-stmt:focus-visible { outline: 2px solid var(--brass); outline-offset: -2px; }
+.wx-no { flex: none; font-weight: 800; color: #f3c969; }
+.wx-text { flex: 1; min-width: 0; font-size: 14px; line-height: 1.45; color: #eef0f4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wx-list li.open .wx-text { white-space: normal; }
+.wx-list li.broken .wx-text { text-decoration: line-through; opacity: 0.55; }
+.wx-tag { flex: none; font-size: 10.5px; font-weight: 800; padding: 1px 7px; border-radius: 999px; }
+.wx-tag.lie { background: rgba(47, 138, 87, 0.22); color: #7fd1a3; }
+.wx-tag.waver { background: rgba(240, 163, 94, 0.2); color: #f0a35e; }
+.wx-tag.done { background: rgba(255, 255, 255, 0.08); color: var(--faint); }
+.wx-truth { margin: -4px 10px 8px 32px; font-size: 12.5px; line-height: 1.45; color: #7fd1a3; }
+.wx-sheet { display: grid; gap: 8px; padding: 0 10px 10px; animation: fadeUp 0.18s both; }
+.wx-press, .wx-waver { margin: 0 0 0 22px; font-size: 12.5px; line-height: 1.5; color: #c9c3b8; }
+.wx-waver { color: #f0a35e; }
+.wx-acts { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; }
+.wx-act { min-width: 0; display: grid; gap: 2px; padding: 8px 10px; text-align: left; border-radius: 8px; border: 1px solid var(--line-2); background: #241b14; color: var(--text); cursor: pointer; transition: border-color 0.12s, transform 0.12s; }
+@media (hover: hover) { .wx-act:hover:not(:disabled) { border-color: var(--brass); transform: translateY(-1px); } }
+.wx-act b { font-size: 14px; }
+.wx-act small { font-size: 11px; line-height: 1.35; color: var(--faint); }
+.wx-act.primary { border-color: rgba(143, 182, 216, 0.75); background: rgba(70, 110, 150, 0.2); }
+.wx-act.primary b { color: #cfe2f4; }
+.wx-act:disabled { opacity: 0.45; cursor: not-allowed; }
+.wx-score { margin: -2px 0 0; font-size: 11.5px; color: var(--faint); }
+
+.wx-sugg { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; animation: fadeUp 0.18s both; }
+.wx-sugg::-webkit-scrollbar { display: none; }
+.wx-sugg-chip { flex: none; max-width: 80vw; padding: 6px 11px; border-radius: 999px; border: 1px solid rgba(243, 201, 105, 0.45); background: rgba(243, 201, 105, 0.08); color: #f3e2b8;
+  font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+.wx-ask { display: flex; align-items: stretch; gap: 6px; }
+.wx-ev-btn { flex: none; max-width: 76px; display: inline-flex; align-items: center; gap: 4px; padding: 0 10px; border-radius: 8px; border: 1px dashed rgba(143, 182, 216, 0.75); background: transparent;
+  color: #b9d3ea; font-size: 13px; font-weight: 800; white-space: nowrap; cursor: pointer; }
+.wx-ev-btn span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.wx-ev-btn.on { border-style: solid; background: rgba(70, 110, 150, 0.25); }
+.wx-ev-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.wx .wx-input.evt { flex: 1; min-width: 0; }
+.wx .wx-input .evt-back { background: #0f0b08; }
+.wx .wx-input .evt-back mark { background: rgba(232, 182, 98, 0.38); }
+.wx .wx-input > input { height: 100%; min-height: 44px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--line-2); font-size: 16px; outline: none; color: var(--text); }
+.wx .wx-input > input:focus { border-color: var(--brass); }
+.wx-sugg-btn { flex: none; padding: 0 10px; border-radius: 8px; border: 1px solid var(--line-2); background: transparent; color: var(--sub); font-size: 12.5px; font-weight: 700; cursor: pointer; }
+.wx-sugg-btn.on { border-color: #f3c969; color: #f3c969; background: rgba(243, 201, 105, 0.08); }
+.wx .wx-go { flex: none; min-height: 44px; padding: 0 16px; }
+
+/* 증언에 증거 제시 · 대질 — 문제의 말을 위에 */
+.pick-quote { margin: 0; padding: 8px 12px; border-left: 3px solid #f3c969; border-radius: 0 6px 6px 0; background: rgba(255, 255, 255, 0.04); font-family: var(--serif); font-size: 14.5px; line-height: 1.55; }
+.pick-quote small { display: block; margin-bottom: 2px; font-family: var(--sans); font-size: 11px; color: var(--faint); }
+
+@media (max-width: 640px) {
+  .wx { gap: 7px; }
+  .wx-head { gap: 8px; }
+  .wx-who small { display: none; }
+  .wx-cred { gap: 5px; padding: 3px 8px; }
+  .wx-cred small { display: none; }
+  .wx-cred i { width: 40px; }
+  .wx-left { padding: 2px 8px; }
+  .wx-leave { padding: 6px 10px; }
+  .wx-list { max-height: 31vh; }
+  .wx-text { font-size: 13.5px; }
+  .wx-act { padding: 7px 8px; }
+  .wx-act b { font-size: 13.5px; }
+  .wx-ev-btn { padding: 0 8px; font-size: 12.5px; }
+  .wx-sugg-btn { padding: 0 8px; }
+  .wx .wx-go { padding: 0 12px; }
+  .stmt-picker .present-grid { max-height: 46dvh; overflow-y: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wx-mood.m-breaking, .plea-timer.low, .plea.final .plea-round { animation: none; }
+}
+
+/* 증인 신문 — 함께 제시할 증거는 입력줄 위 한 줄 (입력칸 폭을 빼앗지 않게) */
+.wx-attach { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; padding: 6px 10px; border-radius: 8px; background: rgba(70, 110, 150, 0.22); border: 1px solid rgba(143, 182, 216, 0.55); color: #d6e6f4; font-size: 13px; }
+.wx-attach-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; }
+.wx-attach-x { flex: none; border: 0; background: transparent; color: #b9d3ea; font-size: 12.5px; cursor: pointer; padding: 2px 4px; }
+.plea-chip-tag.foe { color: #fff; background: #a5402b; }
+/* 다음 수 예고 — 상대측이 노리는 증거 (선제 반박) */
+.plea-forecast { display: block; width: 100%; text-align: left; padding: 6px 10px; border-radius: 8px; font-size: 12.5px; line-height: 1.4;
+  border: 1px dashed rgba(165, 64, 43, 0.65); background: rgba(165, 64, 43, 0.08); color: #6d2a1c; cursor: pointer; }
+.plea-forecast b { color: #a5402b; }
+.plea-forecast.on { border-style: solid; border-color: rgba(47, 110, 70, 0.6); background: rgba(47, 138, 87, 0.12); color: #1d5b3a; cursor: default; }
+.plea-forecast.on b { color: #1d5b3a; }
+/* 반전 복선 — 반전을 쥔 증인이 아직 숨기고 있음 */
+.wx-hiding { margin: 0; padding: 6px 10px; border-radius: 8px; font-size: 12.5px; color: #f0c4b8; background: rgba(179, 38, 30, 0.16); border: 1px solid rgba(179, 38, 30, 0.45); animation: fadeUp 0.25s both; }
+.wx-hiding b { color: #fff; }
+
+/* 입문 재판 — 변론 보기 4개 (A~D) · 덧붙이는 한 줄 */
+.plea-options { display: grid; gap: 8px; margin: 8px 0; overflow-y: auto; min-height: 0; }
+.plea-option { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 10px; align-items: start; width: 100%; padding: 11px 12px;
+  text-align: left; font: inherit; font-size: 14.5px; line-height: 1.6; color: inherit; cursor: pointer;
+  border: 1px solid rgba(120, 90, 50, .35); border-radius: 10px; background: rgba(255, 250, 240, .55); }
+.plea-option b { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; font-size: 13px;
+  background: rgba(120, 90, 50, .15); }
+.plea-option:hover { border-color: rgba(120, 90, 50, .7); }
+.plea-option.on { border-color: #b8862c; background: rgba(243, 201, 105, .25); box-shadow: 0 0 0 2px rgba(184, 134, 44, .35); }
+.plea-option.on b { background: #b8862c; color: #fff; }
+.plea-input.plea-input-easy { flex: none; min-height: 54px; height: 54px; }
+/* 실무 재판 안내 */
+.plea-legal { margin: 6px 0 0; padding: 6px 10px; border-left: 3px solid #4a5f8a; font-size: 12.5px; background: rgba(74, 95, 138, .1); }
+/* 가로로 든 휴대폰 + 키보드(보이는 높이 ≈190px) — 질문 · 증거 줄 · 점검 줄을 잠시 접어 입력칸과 '변론 제출' 이 함께 보이게 */
+@media (max-height: 500px) and (orientation: landscape) {
+  .plea.kb .plea-q, .plea.kb .plea-ev, .plea.kb .plea-tools { display: none; }
+  .plea.kb .plea-input.evt { min-height: 56px; }
+}
+@media (max-height: 300px) {
+  .plea .plea-q, .plea .plea-ev, .plea .plea-tools, .plea .plea-round, .plea .plea-title small { display: none; }
+  .plea .plea-input.evt { min-height: 56px; }
+}
+
+/* 입문 재판 — 보기 카드 영역이 남는 높이를 차지하고 그 안에서 스크롤 (예전: .plea > * { flex: none } 때문에
+   보기 4장이 시트 밖으로 넘쳐 휴대폰에서 '변론 제출' 이 화면 밖으로 밀려났다). 쓰지 않는 증거 줄 · 문장 도우미는 숨김 */
+.plea.easy .plea-options { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin: 4px 0; }
+.plea.easy .plea-ev, .plea.easy .plea-tools { display: none; }
+.plea.easy .plea-input.plea-input-easy { flex: none; height: 46px; min-height: 46px; }
+.plea.easy .plea-foot { flex: none; }
+@media (max-width: 600px) {
+  .plea-option { padding: 9px 10px; font-size: 13.5px; line-height: 1.55; gap: 8px; grid-template-columns: 26px minmax(0, 1fr); }
+  .plea-option b { width: 24px; height: 24px; font-size: 12px; }
+}
+/* 가로로 든 휴대폰(세로 ≤500) — 실무 재판 안내 줄 · 다음 수 예고 줄이 더해지면 높이가 넘쳐 '변론 제출' 이 시트 아래로 잘렸다
+   (시트가 overflow:hidden) → 입력칸 최소 높이를 줄이고, 그래도 넘치면 시트 안에서 스크롤 */
+@media (max-height: 500px) and (orientation: landscape) {
+  .plea { overflow-y: auto; overscroll-behavior: contain; }
+  .plea .plea-input.evt { min-height: 72px; }
+  .plea.easy .plea-options { flex: none; min-height: 150px; max-height: 60dvh; }   /* 입문 보기가 한 개 높이로 눌려 하나씩만 보이던 것 */
+}
+
+/* 재판장의 칠판 — 지금 다툴 쟁점 1~3개 (한 줄 · 넘치면 옆으로) + 근거 증거 n/2 */
+.chalk { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 6px 8px;
+  border-radius: 6px; background: #2f4a3c; border: 3px solid #7a5a36; box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.35); color: #eef3ea; }
+.chalk-title { writing-mode: vertical-rl; font-family: var(--serif); font-size: 11px; letter-spacing: 2px; opacity: 0.75; }
+.chalk-row { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; align-items: center; }
+.chalk-row::-webkit-scrollbar { display: none; }
+.chalk-item { display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto; max-width: 210px; padding: 4px 8px; border-radius: 6px;
+  border: 1px dashed rgba(238, 243, 234, 0.55); background: transparent; color: inherit; font: inherit; font-size: 12.5px; line-height: 1.3; cursor: pointer; text-align: left; }
+.chalk-item span { display: grid; min-width: 0; }
+.chalk-item span small { font-size: 10.5px; opacity: 0.7; }
+.chalk-item b { font-size: 14px; color: #f6e7a8; }
+.chalk-item.foe b { color: #f3b3a3; }
+.chalk-item.done { border-style: solid; border-color: rgba(170, 230, 170, 0.6); cursor: default; }
+.chalk-item.done b { color: #a9e8a4; }
+.chalk-item.done span { text-decoration: line-through; text-decoration-color: rgba(238, 243, 234, 0.5); }
+.chalk-tally { font-size: 11.5px; line-height: 1.3; text-align: center; opacity: 0.85; padding-left: 6px; border-left: 1px dashed rgba(238, 243, 234, 0.35); white-space: nowrap; }
+.chalk-tally.done { color: #a9e8a4; opacity: 1; }
+/* 법정 '재판장의 질문' 카드 아래 짧은 판서 */
+.chalk-lines { display: grid; gap: 2px; margin-top: 4px; font-size: 12px; opacity: 0.85; }
+.chalk-lines .foe { color: #f3b3a3; }
+
+/* 재판장의 되묻기 — 질문의 대상 증거 없이 냈을 때 한 번 */
+.plea-nudge { display: grid; gap: 8px; padding: 9px 12px; border-radius: 10px; border-left: 4px solid var(--seal);
+  background: rgba(43, 33, 24, 0.92); color: #f6efe2; animation: fadeUp 0.2s both; }
+.plea-nudge p { margin: 0; font-family: var(--serif); font-size: 14px; line-height: 1.5; }
+.plea-nudge p b { display: block; font-family: var(--sans); font-size: 11.5px; color: #e9c27a; margin-bottom: 2px; }
+.plea-nudge.fixed { border-left-color: #2f8a57; }
+.plea-nudge-btns { display: flex; gap: 8px; }
+.plea-nudge-btns .btn { flex: 1 1 auto; min-width: 0; min-height: 40px; font-size: 13px; padding: 6px 10px; white-space: normal; line-height: 1.3; }
+.plea-nudge-btns .btn.ghost { color: #e8dcc6; border-color: rgba(246, 239, 226, 0.4); flex: 0 0 auto; }
+
+/* 의뢰인 면담 — 카드 3장 (재판을 열 때 · 처음 1~2판) */
+.cli-backdrop { position: fixed; inset: 0; z-index: 96; display: grid; place-items: center; padding: 16px; background: rgba(18, 13, 9, 0.72); }
+.cli { width: min(460px, 100%); max-height: calc(100dvh - 32px); display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 10px;
+  padding: 14px 16px; border-radius: 12px; background: var(--paper, #f6efe2); color: var(--ink); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45); animation: fadeUp 0.25s both; }
+.cli-head { display: flex; align-items: center; gap: 10px; }
+.cli-seal { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--seal); color: #fff; font-family: var(--serif); font-size: 20px; }
+.cli-who { flex: 1; min-width: 0; display: grid; line-height: 1.3; }
+.cli-who small { font-size: 11px; color: var(--ink-sub); }
+.cli-who b { font-family: var(--serif); font-size: 16px; }
+.cli-who em { font-style: normal; font-size: 12px; color: var(--ink-sub); }
+.cli-skip { background: none; border: 0; color: var(--ink-sub); font: inherit; font-size: 12.5px; text-decoration: underline; cursor: pointer; padding: 6px; }
+.cli-card { overflow-y: auto; min-height: 0; display: grid; align-content: start; gap: 8px; animation: fadeUp 0.2s both; }
+.cli-card h3 { margin: 0; font-family: var(--serif); font-size: 17px; }
+.cli-line { margin: 0; font-family: var(--serif); font-size: 15px; line-height: 1.65; }
+.cli-note { margin: 4px 0 0; padding: 7px 10px; border-radius: 8px; font-size: 12.5px; line-height: 1.5; background: rgba(193, 68, 46, 0.08); border-left: 3px solid var(--seal); }
+.cli-issues, .cli-people { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.cli-issues li { display: grid; gap: 2px; padding: 8px 10px; border-radius: 8px; font-size: 13.5px; line-height: 1.5; border: 1px solid rgba(120, 90, 50, 0.3); }
+.cli-issues li.them { background: rgba(165, 64, 43, 0.07); border-color: rgba(165, 64, 43, 0.35); }
+.cli-issues li.them b { color: #8c3422; }
+.cli-issues li.us { background: rgba(47, 138, 87, 0.08); border-color: rgba(47, 110, 70, 0.35); }
+.cli-issues li.us b { color: #1d5b3a; }
+.cli-people li { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 10px; align-items: start; }
+.cli-people li span { display: grid; gap: 1px; font-size: 13px; line-height: 1.45; }
+.cli-people li em { font-style: normal; font-size: 11.5px; color: var(--ink-sub); }
+.cli-people .cli-rel { font-style: normal; font-size: 12px; color: #7a4a12; }
+.cli-people small { color: var(--ink-sub); }
+.cli-foot { display: flex; align-items: center; gap: 8px; }
+.cli-foot .btn.primary { margin-left: auto; min-height: 42px; }
+.cli-dots { display: flex; gap: 5px; }
+.cli-dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(43, 33, 24, 0.2); }
+.cli-dots i.on { background: var(--seal); }
+.cli-open { white-space: nowrap; font-size: 12.5px; padding: 6px 10px; }

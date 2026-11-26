@@ -1,0 +1,11 @@
+/* 점검 화면 — 허브 톤(어두운 금빛), 규칙은 .mt 아래에만 */
+.mt { min-height: 100dvh; display: grid; place-items: center; padding: 24px 16px; background: radial-gradient(120% 70% at 50% -10%, #2a2017 0%, #0e0b09 65%); color: #f3ead9; box-sizing: border-box; }
+.mt-card { width: min(420px, 100%); display: grid; justify-items: center; gap: 12px; text-align: center; padding: 28px 20px; border-radius: 18px;
+  background: rgba(30, 24, 20, 0.85); border: 1px solid rgba(201, 162, 94, 0.4); }
+.mt-icon { display: inline-flex; color: #c9a25e; }
+.mt-card h1 { margin: 0; font-size: 22px; }
+.mt-card p { margin: 0; color: #cdbfa6; font-size: 15px; line-height: 1.55; }
+.mt-card small { color: #c9a25e; font-size: 14px; }
+.mt-card button { min-height: 44px; padding: 10px 18px; border-radius: 12px; border: 0; background: #c9a25e; color: #1c140d; font-weight: 800; cursor: pointer; }
+.mt-bar { position: fixed; left: 0; right: 0; top: 0; z-index: 9500; padding: 4px 10px; text-align: center; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 4px;
+  background: #c9a25e; color: #1c140d; }

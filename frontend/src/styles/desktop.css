@@ -1,0 +1,65 @@
+/* PC · 태블릿 (2026-11-24 사용자 지시 'PC 버전 UI 점검')
+   휴대폰(360px)은 그대로 두고, 넓고 높은 화면에서만 덧입힌다 — 이 파일의 규칙은 모두 min-width 미디어 쿼리 안에 있다
+   (tests/pc-ui.test.mjs 가 지킨다). 가로로 든 휴대폰(세로 520 이하)은 건드리지 않는다.
+
+   1) 게임 화면 — 휴대폰 비율의 가운데 판 + 양옆은 그 게임 표지 사진을 흐리게 깐 배경 (의도된 모습)
+      판(.tt · .sq · .ym · .kv · .tr · .tm · .ed)은 그대로 두고, 화면 틀(.screen-<게임>)의 ::before 로 배경만 깐다.
+      몸통(body)의 배경이 사진을 덮지 않게 그 화면에서는 투명하게 (:has 를 모르는 옛 브라우저는 지금 모습 그대로).
+      준비 중인 도마 박자 · 가짜 수칙은 각 담당이 고친다 — 여기서 손대지 않는다.
+   2) 최후의 변론 — 현장 사진이 첫 화면 안에 다 들어오게 · PC 에서 지나치게 작은 글자(11~12px)를 13~14px 로
+   3) 약관 · 처리방침 — 한 줄 45자 안팎으로 */
+
+@media (min-width: 600px) and (min-height: 521px) {
+  .screen.screen-future, .screen.screen-search, .screen.screen-room3, .screen.screen-knows, .screen.screen-train, .screen.screen-v2-tim, .screen.screen-v2-edge { background: transparent; }
+  .screen-future { --pc-bg: url('/future/img/cover.webp'); }
+  .screen-search { --pc-bg: url('/search/img/cover.webp'); }
+  .screen-room3 { --pc-bg: url('/room/img/m_cover.webp'); }
+  .screen-knows { --pc-bg: url('/knows/img/cover.webp'); }
+  .screen-train { --pc-bg: url('/train/img/cover.webp'); }
+  .screen-v2-tim { --pc-bg: url('/tim/img/cover.webp'); }
+  .screen-v2-edge { --pc-bg: url('/edge/img/cover.webp'); }
+  body:has(.screen-future, .screen-search, .screen-room3, .screen-knows, .screen-train, .screen-v2-tim, .screen-v2-edge) { background: transparent; }
+  .screen-future::before, .screen-search::before, .screen-room3::before, .screen-knows::before, .screen-train::before,
+  .screen-v2-tim::before, .screen-v2-edge::before {
+    content: ''; position: fixed; inset: -48px; z-index: -1; pointer-events: none;
+    background: var(--pc-bg) center / cover no-repeat, #0b0a09;
+    filter: blur(26px) brightness(0.42) saturate(1.1);
+  }
+  /* 사진 위 가장자리를 조금 더 어둡게 — 가운데 판으로 눈이 가게 */
+  .screen-future::after, .screen-search::after, .screen-room3::after, .screen-knows::after, .screen-train::after,
+  .screen-v2-tim::after, .screen-v2-edge::after {
+    content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background: radial-gradient(ellipse 60% 75% at 50% 45%, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0.45) 100%);
+  }
+  .screen-room3::before { filter: blur(26px) brightness(0.62) saturate(1.05); }
+  /* 가운데 판 — 가장자리 선 + 그림자로 떠 있게 */
+  .screen-future .tt, .screen-search .sq, .screen-room3 .ym, .screen-knows .kv, .screen-train .tr, .screen-v2-tim .tm, .screen-v2-edge .ed {
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 0 60px rgba(0, 0, 0, 0.55);
+  }
+  /* AI가 못 나간 방 — 세로 사진(848 x 1264)이 판 폭을 꽉 채우면 아래 단서 줄 · 문 단추가 화면 밖으로 밀렸다
+     그래서 위아래 줄(약 300px)을 뺀 높이에 맞춰 사진 폭을 줄인다 (자리 좌표는 비율이라 그대로) */
+  .screen-v2-tim .tm-stage { width: min(100%, calc((100dvh - 300px) * 848 / 1264)); margin-inline: auto; }
+}
+
+/* 마우스가 있는 넓은 화면 — 누를 수 있는 것에 올리면 살짝 밝게 (게임 판 안의 단추 모두) */
+@media (min-width: 600px) and (min-height: 521px) and (hover: hover) and (pointer: fine) {
+  :where(.screen-future .tt, .screen-search .sq, .screen-room3 .ym, .screen-knows .kv, .screen-train .tr, .screen-v2-tim .tm, .screen-v2-edge .ed)
+    button:not(:disabled):hover { filter: brightness(1.12); }
+}
+
+/* ---------------------------------------------------------------- 최후의 변론 (PC) */
+@media (min-width: 1024px) and (min-height: 600px) {
+  /* 현장 사진 — 머리 · 시계 · 장소 탭 · '지금 할 일' · 도구 줄(약 440px)을 뺀 높이에 맞춰 첫 화면 안에 다 보이게 (16:9) */
+  .inquiry.simple .scene-stage { width: min(100%, calc((100dvh - 440px) * 16 / 9)); min-width: min(100%, 560px); }
+  /* PC 에서 11~12px 로 너무 작던 글자 */
+  .tool-btn small, .sim-clock-label, .now-task-tag, .sim-tabs .sim-tab-no, .sim-tabs em { font-size: 13px; }
+  .record-no, .hud .record-no, .inq-hud .record-no { font-size: 13px; }
+  .ev-card .ev-desc { font-size: 14px; }
+  .overview .label { font-size: 13px; }
+}
+
+/* ---------------------------------------------------------------- 약관 · 처리방침 (PC) — 한 줄 45자 안팎 */
+@media (min-width: 768px) {
+  .legal-page { max-width: 700px; }
+  .legal-doc p.small { max-width: 44em; }
+}

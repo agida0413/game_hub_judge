@@ -1,0 +1,225 @@
+/* ==========================================================================
+   단순 흐름 (v2) — 시네마틱 · 사건 개요 · 현장 탭 · 실사 법정 · 재판장 카드 · 결과
+   ========================================================================== */
+.cine { position: fixed; inset: 0; z-index: 120; background: #000; overflow: hidden; cursor: pointer; user-select: none; }
+.cine-shot { position: absolute; inset: 0; opacity: 0; transition: opacity 1.6s ease; }
+.cine-shot.on { opacity: 1; }
+.cine-shot img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.85) contrast(1.05); }
+.cine-shot.on.pan-r img { animation: kenR 11s ease-out forwards; }
+.cine-shot.on.pan-l img { animation: kenL 11s ease-out forwards; }
+@keyframes kenR { from { transform: scale(1.04) translate(-1.5%, 0); } to { transform: scale(1.16) translate(1.5%, -1%); } }
+@keyframes kenL { from { transform: scale(1.16) translate(1.5%, -1%); } to { transform: scale(1.04) translate(-1.5%, 0.5%); } }
+.cine-veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0.82) 100%); }
+.cine.mood-sad .cine-shot img, .cine.mood-bitter .cine-shot img { filter: saturate(0.55) contrast(1.05) brightness(0.92); }
+.cine.mood-warm .cine-shot img, .cine.mood-hopeful .cine-shot img { filter: saturate(0.95) sepia(0.12); }
+.cine-title { position: absolute; top: 12%; left: 0; right: 0; text-align: center; animation: fadeUp 1.4s ease-out both; }
+.cine-title span { color: var(--brass-2); letter-spacing: 0.3em; font-size: 13px; }
+.cine-title h1 { margin: 8px 0 0; font-family: var(--serif); font-size: clamp(30px, 5vw, 56px); color: #fff; text-shadow: 0 4px 30px rgba(0, 0, 0, 0.8); }
+.cine-line { position: absolute; left: 50%; bottom: 15%; transform: translateX(-50%); width: min(880px, 90vw); margin: 0; text-align: center;
+  font-family: var(--serif); font-size: clamp(20px, 2.6vw, 32px); line-height: 1.6; color: #f6efe2; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.9); word-break: keep-all; }
+.cine-line span { opacity: 0; animation: charIn 0.6s ease-out forwards; white-space: pre-wrap; }
+@keyframes charIn { from { opacity: 0; filter: blur(4px); } to { opacity: 1; filter: blur(0); } }
+.cine-end { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 22px; background: rgba(0, 0, 0, 0.55); animation: fadeUp 1s ease-out both; cursor: default; }
+.cine-end h2 { margin: 0; font-family: var(--serif); font-size: clamp(26px, 4vw, 44px); color: #fff; }
+.cine-foot { position: absolute; left: 0; right: 0; bottom: 18px; display: flex; justify-content: center; align-items: center; gap: 16px; }
+.cine-dots { display: flex; gap: 6px; }
+.cine-dots i { width: 22px; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, 0.25); }
+.cine-dots i.on { background: var(--brass-2); }
+.cine-hint { position: absolute; right: 20px; top: 18px; color: rgba(255, 255, 255, 0.45); font-size: 12px; }
+
+.overview { min-height: 100dvh; display: grid; grid-template-rows: auto auto 1fr; }
+.ov-bar { display: flex; align-items: center; gap: 14px; padding: 10px 20px; border-bottom: 1px solid var(--line); background: rgba(14, 11, 9, 0.92); position: sticky; top: 0; z-index: 10; }
+.ov-title { flex: 1; display: grid; line-height: 1.3; }
+.ov-title strong { font-family: var(--serif); font-size: 18px; }
+.ov-hero { position: relative; min-height: 210px; background: #111 center / cover no-repeat; display: grid; align-items: end; }
+.ov-hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14, 11, 9, 0.2), rgba(14, 11, 9, 0.95)); }
+.ov-hero-in { position: relative; padding: 20px 24px; max-width: 1200px; width: 100%; margin: 0 auto; }
+.ov-tagline { font-family: var(--serif); font-size: clamp(18px, 2.4vw, 26px); margin: 0 0 12px; }
+.ov-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.ov-chips span { padding: 6px 12px; border-radius: 6px; background: rgba(0, 0, 0, 0.55); border: 1px solid var(--line-2); font-size: 14px; }
+.ov-chips small { color: var(--brass); margin-right: 8px; font-size: 11.5px; letter-spacing: 0.08em; }
+.ov-body { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 24px; padding: 22px 24px 40px; max-width: 1200px; width: 100%; margin: 0 auto; }
+.relmap { position: relative; aspect-ratio: 4 / 3; max-height: 62dvh; margin-top: 10px; border-radius: 10px; border: 1px solid var(--line);
+  background: radial-gradient(circle at 50% 50%, rgba(201, 162, 94, 0.08), transparent 60%), var(--panel-solid); }
+.relmap > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.rel-line { stroke: rgba(201, 162, 94, 0.55); stroke-width: 0.35; stroke-dasharray: 120; stroke-dashoffset: 120; animation: draw 1.2s ease-out forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.rel-label { position: absolute; transform: translate(-50%, -50%); padding: 2px 9px; border-radius: 10px; font-size: 12px; white-space: nowrap;
+  background: #0b0907; border: 1px solid var(--line-2); color: var(--brass-2); opacity: 0; animation: fadeUp 0.6s ease-out forwards; z-index: 2; }
+.rel-node { position: absolute; transform: translate(-50%, -50%); display: grid; justify-items: center; gap: 2px; text-align: center; z-index: 3; animation: nodeIn 0.6s ease-out both; }
+@keyframes nodeIn { from { opacity: 0; } to { opacity: 1; } }
+.rel-face { display: block; flex: none; border-radius: 50%; overflow: hidden; border: 2px solid var(--line-2); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.6); background: #141a22; line-height: 0; }
+.rel-face .portrait { display: block; }
+.rel-face .portrait img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.rel-name { display: grid; padding: 3px 10px; border-radius: 8px; background: rgba(11, 9, 7, 0.88); line-height: 1.3; }
+.rel-node.center .rel-face { border-color: var(--seal); border-width: 3px; }
+.rel-node b { font-size: 14px; }
+.rel-node small { color: var(--sub); font-size: 11.5px; }
+.ov-facts { list-style: none; padding: 0; margin: 10px 0 20px; display: grid; gap: 10px; }
+.ov-facts li { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 8px; background: var(--panel-2); font-size: 15px; line-height: 1.5; }
+.ov-facts li span { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--brass); color: #1a120b; font-weight: 800; font-size: 12px; }
+.ov-actions { display: grid; gap: 10px; }
+.side-next { margin-top: 12px; text-align: center; }
+.case-doc .doc-table { width: 100%; border-collapse: collapse; margin: 10px 0 16px; }
+.case-doc .doc-table th { width: 110px; text-align: left; color: var(--sub); font-weight: 500; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.case-doc .doc-table td { padding: 6px 0; border-bottom: 1px solid var(--line); }
+.doc-sec h4 { font-family: var(--serif); margin: 16px 0 6px; color: var(--brass-2); }
+.doc-sec p { margin: 0 0 8px; line-height: 1.75; }
+.doc-ev { padding-left: 18px; display: grid; gap: 6px; }
+
+.sim-tabs { display: flex; gap: 6px; padding: 10px 20px 0; overflow-x: auto; border-bottom: 1px solid var(--line); }
+.sim-tabs button { flex: none; display: grid; text-align: left; gap: 1px; padding: 10px 16px; border: 1px solid var(--line); border-bottom: 0; border-radius: 8px 8px 0 0;
+  background: var(--panel-2); color: var(--sub); cursor: pointer; min-width: 150px; }
+.sim-tabs button.on { background: var(--bg); color: var(--text); border-color: var(--line-2); box-shadow: inset 0 3px 0 var(--brass); }
+.sim-tabs .sim-tab-no { font-size: 11px; color: var(--brass); letter-spacing: 0.08em; }
+.sim-tabs b { font-size: 14px; }
+.sim-tabs em { font-style: normal; font-size: 11.5px; color: var(--faint); }
+.sim-tabs .ev-tab { margin-left: auto; }
+.sim-main { padding: 16px 20px 30px; max-width: 1500px; width: 100%; margin: 0 auto; }
+.inquiry.simple .scene-stage { width: min(100%, calc((100dvh - 300px) * 16 / 9)); }
+.sim-evidence { display: grid; gap: 14px; }
+.sim-ev-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.sim-ev { position: relative; padding: 16px; border-radius: 8px; background: var(--paper); color: var(--ink); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45); }
+.sim-ev b { font-family: var(--serif); font-size: 17px; display: block; margin: 6px 0 4px; }
+.sim-ev p { margin: 0; color: var(--ink-sub); font-size: 13.5px; line-height: 1.5; }
+.sim-ev-tag { font-size: 11px; padding: 1px 8px; border-radius: 10px; background: rgba(121, 171, 143, 0.3); color: #2f5a42; font-weight: 700; }
+.sim-ev-tag.police { background: rgba(43, 33, 24, 0.12); color: var(--ink-sub); }
+.got-card { position: fixed; right: 24px; bottom: 24px; z-index: 70; display: grid; gap: 2px; padding: 14px 18px; border-radius: 8px; background: var(--paper); color: var(--ink);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7); animation: gotIn 2.6s ease-out forwards; }
+.got-card span { font-size: 11px; color: var(--seal); letter-spacing: 0.12em; font-weight: 800; }
+.got-card b { font-family: var(--serif); font-size: 18px; }
+@keyframes gotIn { 0% { opacity: 0; transform: translateY(30px) scale(0.9); } 12%, 80% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateX(40px); } }
+
+.photo-court { position: absolute; inset: 0; overflow: hidden; background: #050403; }
+.pc-bg { position: absolute; inset: 0; background-size: cover; background-position: center; transition: transform 0.9s cubic-bezier(0.3, 0.8, 0.3, 1), transform-origin 0.9s; filter: brightness(0.82) saturate(0.92); }
+.pc-light { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, rgba(255, 210, 150, 0.12), transparent 60%), linear-gradient(180deg, transparent 60%, rgba(0, 0, 0, 0.55)); pointer-events: none; }
+.pc-figure { position: absolute; left: 50%; bottom: 0; height: 58%; transform: translateX(-50%); display: flex; align-items: flex-end; animation: figIn 0.45s ease-out; }
+.pc-figure img { height: 100%; width: auto; filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.6)); }
+
+.pc-figure.talking { animation: figIn 0.45s ease-out, talk 0.5s ease-in-out infinite alternate; }
+@keyframes figIn { from { opacity: 0; transform: translateX(-50%) translateY(14px); } }
+@keyframes talk { to { transform: translateX(-50%) translateY(-2px); } }
+
+.pc-plate { position: absolute; bottom: 4%; left: 50%; transform: translateX(-50%); padding: 6px 26px; font-family: var(--serif); font-size: 22px; letter-spacing: 0.4em;
+  background: linear-gradient(135deg, #f1d18f, #b8873e); color: #2b1a0a; border-radius: 3px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6); }
+.judge-card-backdrop { position: fixed; inset: 0; z-index: 95; display: grid; place-items: center; padding: 16px; background: rgba(0, 0, 0, 0.72); animation: fadeUp 0.6s both;
+  overflow-y: auto; overscroll-behavior: contain; }
+/* 낮은 화면(가로로 든 휴대폰)에서는 카드가 위아래로 잘려 '개정' · '법정 출두' 버튼에 닿을 수 없었다 → 넘치면 스크롤, 위쪽도 잘리지 않게 margin:auto 로 가운데 */
+.judge-card-backdrop > .judge-card { margin: auto; }
+.judge-card { width: min(460px, 100%); display: grid; justify-items: center; gap: 10px; padding: 26px 24px; border-radius: 10px; text-align: center;
+  background: linear-gradient(180deg, var(--panel-2), var(--panel-solid)); border: 1px solid var(--brass); box-shadow: var(--shadow), var(--brass-glow); }
+.judge-card-kicker { color: var(--brass); letter-spacing: 0.3em; font-size: 12px; }
+.judge-card-face { width: 180px; height: 200px; overflow: hidden; display: grid; place-items: end center; border-radius: 8px; background: radial-gradient(circle, #3a2a1b, #120d09); }
+.judge-card-face img { width: 100%; height: auto; object-fit: cover; object-position: top; }
+.judge-card h2 { margin: 4px 0 0; font-family: var(--serif); }
+.judge-card h2 small { font-size: 14px; color: var(--sub); margin-left: 6px; font-family: var(--sans); }
+.judge-card-intro { margin: 0; font-family: var(--serif); color: var(--text); line-height: 1.6; }
+.judge-card ul { text-align: left; margin: 4px 0 8px; padding-left: 18px; color: var(--sub); font-size: 14px; display: grid; gap: 4px; }
+/* 가로로 든 휴대폰 — 재판장 얼굴 · 여백을 줄여 카드가 한 화면에 더 들어오게 (넘치면 위 스크롤) */
+@media (max-height: 520px) {
+  .judge-card { padding: 16px 20px; gap: 6px; }
+  .judge-card-face { width: 112px; height: 124px; }
+  .judge-card-face > svg, .judge-card-face > .portrait { width: 112px !important; height: 112px !important; }
+}
+.win-banner.result-win b { color: #8fe0b0; }
+.win-banner.result-partial b { color: var(--brass-2); }
+.win-banner.result-loss b { color: #ff9f86; }
+.win-banner[class*="result-"] b { font-family: var(--serif); font-size: 22px; display: block; }
+/* 결과 아래 랭크 한 줄(+38 RP · 티어 · 점수) — 위 규칙이 그 안의 b 까지 큰 제목 블록으로 만들어 점수 변화가 가운데 따로 떨어진 줄이 됐다 */
+.win-banner .rank-change b, .verdict-m .vm-head .win-banner .rank-change b { display: inline; font-family: inherit; font-size: inherit !important; }
+.behind-cta { border-color: rgba(160, 110, 220, 0.5) !important; }
+@media (max-width: 900px) {
+  .ov-body { grid-template-columns: minmax(0, 1fr); }
+  .relmap { aspect-ratio: 1 / 1; }
+}
+.pc-front { filter: brightness(0.82) saturate(0.92); pointer-events: none; }
+.pc-figure img { filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.55)) brightness(0.96); }
+.cine-caption { position: absolute; left: 50%; bottom: 13%; transform: translateX(-50%); width: min(900px, 90vw); display: grid; justify-items: center; gap: 12px; }
+.cine-caption .cine-line { position: static; transform: none; width: auto; }
+.cine-label { padding: 4px 14px; border-radius: 14px; font-size: 13px; letter-spacing: 0.18em; color: #1a120b; background: var(--brass-2); box-shadow: 0 4px 18px rgba(0, 0, 0, 0.5); animation: fadeUp 0.6s ease-out both; }
+.jury-box { flex-wrap: wrap; justify-content: center; max-width: min(560px, 92vw); }
+/* left:50% 로 놓인 절대 위치 상자는 남은 폭(화면 절반)만큼만 넓어져 배심원 5명이 4 + 1 로 접혔다 (휴대폰) → 내용 폭 그대로 */
+.jury-box { width: max-content; }
+.jury-feed { flex-basis: 100%; list-style: none; margin: 6px 0 0; padding: 6px 8px 2px; border-top: 1px solid var(--line-2); display: grid; gap: 3px; font-size: 12px; color: var(--sub);
+  animation: feedOut 4.6s ease-out forwards; }
+.jury-feed li { opacity: 0; animation: fadeUp 0.4s ease-out forwards; line-height: 1.35; }
+.jury-feed li b { color: var(--text); margin-right: 4px; }
+.jury-feed li.up b { color: #8fe0b0; }
+.jury-feed li.down b { color: #ff9f86; }
+@keyframes feedOut { 0%, 85% { opacity: 1; } 100% { opacity: 0; } }
+.rel-label { max-width: 9.5em; overflow: hidden; text-overflow: ellipsis; font-size: 11.5px; }
+.sim-timer { display: grid; justify-items: center; padding: 4px 14px; border-radius: 8px; border: 1px solid var(--line-2); background: #0b0907; line-height: 1.15; }
+.sim-timer small { font-size: 10.5px; color: var(--sub); letter-spacing: 0.08em; }
+.sim-timer b { font-family: var(--mono); font-size: 22px; color: var(--brass-2); }
+.sim-timer.urgent { border-color: var(--seal); animation: urgent 1s ease-in-out infinite; }
+.sim-timer.urgent b { color: #ff9f86; }
+.sim-ev-head { font-family: var(--serif); margin: 4px 0 0; font-size: 16px; }
+.sim-ev-head b { color: var(--brass-2); margin-left: 4px; }
+.sim-ev-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
+.got-card { grid-auto-flow: column; align-items: center; gap: 12px; }
+.got-card img { width: 72px; height: 54px; object-fit: cover; border-radius: 4px; }
+.got-card span { display: grid; }
+.got-card small { font-size: 11px; color: var(--seal); letter-spacing: 0.12em; font-weight: 800; }
+.clue-photo { display: block; width: 100%; margin: 10px 0 4px; padding: 0; border: 1px solid rgba(110, 94, 72, 0.4); background: #000; cursor: zoom-in; border-radius: 3px; overflow: hidden; }
+.clue-photo img { display: block; width: 100%; max-height: 220px; object-fit: cover; }
+.timeup-card h2 { margin: 4px 0; }
+
+@keyframes finalPulse { 50% { box-shadow: 0 0 0 8px rgba(193, 68, 46, 0.18), 0 4px 14px rgba(0, 0, 0, 0.35); } }
+.cutin-stamp.final { color: #fff; background: linear-gradient(135deg, #c1442e, #6a1c10); border-color: #f1d18f; font-size: clamp(40px, 8vw, 88px); letter-spacing: 0.2em; padding: 14px 40px; }
+.hud-rounds i.final { width: auto; padding: 0 6px; border-radius: 10px; font-size: 11px; border-color: rgba(193, 68, 46, 0.7); color: #ff9f86; }
+.hud-rounds i.final.done { background: var(--seal); color: #fff; }
+.jury-box { border-radius: 14px; }
+
+/* 사건의 사람들 — 한 사람씩 나와 한마디 (옛 버전의 인물 소개) */
+.talk-list { display: flex; flex-direction: column; gap: 14px; margin-top: 10px; }
+.talk { display: flex; align-items: flex-start; gap: 14px; opacity: 0; animation: talkIn 0.5s ease-out forwards; }
+.talk.flip { flex-direction: row-reverse; }
+.talk-face { flex: none; width: 72px; height: 72px; border-radius: 50%; overflow: hidden; border: 3px solid #fbf8f0; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45); background: var(--paper-2); }
+.talk.center .talk-face { border-color: var(--seal); }
+/* Portrait 의 인라인 크기(size)보다 틀 크기가 우선 — 안 그러면 큰 초상이 틀 왼쪽 위에 붙어 잘려 얼굴이 오른쪽 아래로 밀린다 */
+.talk-face .portrait { width: 100% !important; height: 100% !important; }
+.talk-face .portrait:not(.photo), .talk-face svg { display: block; }
+.talk-body { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.talk.flip .talk-body { align-items: flex-end; text-align: right; }
+.talk-who { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.talk.flip .talk-who { justify-content: flex-end; }
+.talk-who b { font-size: 16px; }
+.talk-who small { font-size: 12px; color: var(--faint); }
+.talk-who em { font-style: normal; font-size: 11px; padding: 1px 7px; border-radius: 99px; border: 1px solid var(--line); color: var(--faint); }
+.talk-bubble { position: relative; margin: 0; max-width: 560px; padding: 12px 16px; border-radius: 4px 16px 16px 16px; background: linear-gradient(180deg, var(--paper), var(--paper-2)); color: var(--ink); font-family: var(--serif); font-size: 15px; line-height: 1.6; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35); opacity: 0; transform-origin: top left; animation: bubbleIn 0.35s cubic-bezier(.2, 1.4, .4, 1) forwards; }
+.talk.flip .talk-bubble { border-radius: 16px 4px 16px 16px; transform-origin: top right; text-align: left; }
+.talk.center .talk-bubble { border-left: 3px solid var(--seal); font-weight: 600; }
+@keyframes talkIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes bubbleIn { from { opacity: 0; transform: scale(0.85); } to { opacity: 1; transform: none; } }
+@media (max-width: 640px) {
+  .talk-face { width: 56px; height: 56px; }
+  .talk-bubble { font-size: 14px; padding: 10px 13px; }
+}
+
+/* 공포 사건의 끝 장면 — 정적 속에 사진 한 장이 아주 천천히 떠오르고, 한 줄이 늦게 맺힌다 (설명 없이) */
+.cine-coda { position: absolute; inset: 0; z-index: 1; opacity: 0; transition: opacity 2.4s ease; pointer-events: none; background: #000; }
+.cine-coda.on { opacity: 1; }
+.cine-coda img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.45) contrast(1.08) brightness(0.78); transform: scale(1.02); }
+.cine-coda.on img { animation: coda-push 14s linear forwards; }
+.cine-coda.soft img { filter: saturate(0.45) contrast(1.02) brightness(0.62); }
+.cine-coda::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 40%, rgba(0, 0, 0, 0.65) 100%),
+  linear-gradient(180deg, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.85) 100%); }
+@keyframes coda-push { from { transform: scale(1.02); } to { transform: scale(1.09); } }
+.cine-coda-line { position: absolute; z-index: 1; left: 50%; bottom: 16%; transform: translateX(-50%); width: min(720px, 86vw); margin: 0; text-align: center;
+  font-family: var(--serif); font-size: clamp(16px, 2vw, 22px); line-height: 1.8; letter-spacing: 0.02em; color: rgba(236, 228, 214, 0.86);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95); word-break: keep-all; }
+.cine-coda-line span { opacity: 0; animation: codaIn 1.4s ease-out forwards; white-space: pre-wrap; }
+@keyframes codaIn { from { opacity: 0; filter: blur(3px); } to { opacity: 1; filter: blur(0); } }
+[data-reduce-motion='true'] .cine-coda.on img { animation: none; }
+@media (prefers-reduced-motion: reduce) { .cine-coda.on img { animation: none; } }
+.cine-end, .cine-foot { z-index: 2; }   /* 끝 장면(.cine-coda) 위로 */
+
+/* 공포 사건 — 조사 때 본 형체의 자리로 천천히 다가간다 ("…그렇다면, 내가 본 건 뭐였을까") */
+.cine-coda.on img.coda-focus { animation: coda-push 9s ease-in-out forwards; }
+@keyframes coda-push { from { transform: scale(1); filter: brightness(.55) contrast(1.05); } to { transform: scale(1.9); filter: brightness(.8) contrast(1.15); } }
+@media (prefers-reduced-motion: reduce) { .cine-coda.on img.coda-focus { animation: none; } }
+
+/* 공포 사건 — 현장 조사 전 주의 안내의 연출 세기 고르기 */
+.horror-warn-seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 10px 0 4px; }
+.horror-warn-seg button { display: grid; gap: 2px; padding: 8px 6px; text-align: center; }
+.horror-warn-seg button small { font-size: 11px; opacity: .75; }

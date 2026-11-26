@@ -1,0 +1,5 @@
+-r requirements.txt
+-e ../contracts/case-contract
+pytest>=9.2,<10
+# 매니페스트 시험 (tests/test_batch_ops.py — 게임 배치 스케줄이 꺼져 있는지)
+PyYAML>=6,<7

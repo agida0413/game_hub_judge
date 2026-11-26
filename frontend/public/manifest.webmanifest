@@ -1,0 +1,18 @@
+{
+  "name": "최후의 변론",
+  "short_name": "최후의 변론",
+  "description": "증거로 AI 재판장을 설득하라",
+  "lang": "ko",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0d0a08",
+  "theme_color": "#0d0a08",
+  "categories": ["games"],
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
+  ]
+}

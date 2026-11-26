@@ -1,0 +1,38 @@
+/* 허브 계정 화면 (#/account) — 허브와 같은 어두운 금빛 톤. 규칙은 .hacct 아래에만 */
+.hacct { min-height: 100dvh; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; padding: 24px 16px calc(24px + env(safe-area-inset-bottom));
+  background: radial-gradient(120% 70% at 50% -10%, #2a2017 0%, #0e0b09 65%); color: #f3ead9; box-sizing: border-box; }
+.hacct * { box-sizing: border-box; }
+.hacct-card { width: min(420px, 100%); display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 24px 20px; border-radius: 18px;
+  background: rgba(30, 24, 20, 0.85); border: 1px solid rgba(201, 162, 94, 0.4); }
+/* 카드 맨 위 머리 한 줄(막간 · 계정)만 — '>' 가 없으면 나이 확인 칸의 안내(.age14-hint)까지 11px 금색 띄어쓰기 글자로 바뀌었다 (11/25 전체 시험) */
+.hacct-card > small { color: #c9a25e; letter-spacing: 0.08em; font-size: 14px; font-weight: 700; }
+.hacct-card h1 { margin: 0; font-size: 24px; }
+.hacct-card > p { margin: 0; color: #cdbfa6; font-size: 14px; line-height: 1.55; }
+.hacct-field { display: grid; gap: 6px; font-size: 14px; color: #cdbfa6; }
+.hacct-field input { width: 100%; min-width: 0; min-height: 48px; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(201, 162, 94, 0.4);
+  background: #15110d; color: #f3ead9; font-size: 16px; }
+.hacct-check { margin: 0; font-size: 14px; color: #9c8f78; }
+.hacct-check.ok { color: #8fd6a2; }
+.hacct-check.bad { color: #ff9a8a; }
+.hacct-primary { min-height: 48px; border-radius: 12px; border: 0; background: #c9a25e; color: #1c140d; font-weight: 800; font-size: 16px; cursor: pointer; }
+.hacct-primary:disabled { opacity: 0.45; cursor: default; }
+.hacct-link { min-height: 44px; background: none; border: 0; color: #c9a25e; font-size: 14px; text-decoration: underline; cursor: pointer; }
+.hacct-legal { margin: 0; font-size: 14px; color: #9c8f78; line-height: 1.5; word-break: keep-all; }
+.hacct-legal a { color: #c9a25e; }
+.hacct-error { margin: 0; color: #ff9a8a; font-size: 14px; }
+/* 회원 탈퇴 (HubAccount LeaveAccount — 2026-11-24 처리방침 6장) */
+.hacct-leave { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 4px; padding: 14px; border-radius: 12px; border: 1px solid rgba(255, 154, 138, 0.45); background: rgba(255, 154, 138, 0.06); }
+.hacct-leave > b { color: #ff9a8a; font-size: 15px; }
+.hacct-leave > p { margin: 0; color: #cdbfa6; font-size: 14px; line-height: 1.55; word-break: keep-all; }
+.hacct-leave a.hacct-link { display: inline-flex; align-items: center; justify-content: center; }
+.hacct-primary.hacct-danger { background: #d9705f; color: #1c0d0a; }
+/* (옛 허브 머리의 계정 칩 .hub-acct 는 쓰는 곳이 없어 11/25 에 뺐다) */
+/* 가입 직후 복구 코드 (HubAccount RecoveryCode — 11/25) — 코드 칸 · 복사 · 파일로 저장 · 저장했어요 */
+.hacct-code { padding: 16px 10px; border-radius: 12px; border: 2px dashed rgba(201, 162, 94, 0.7); background: #15110d; color: #f3ead9; text-align: center;
+  font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 20px; font-weight: 700; letter-spacing: 0.08em; overflow-wrap: anywhere; user-select: all; }
+.hacct-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.hacct-ghost { min-height: 44px; border-radius: 12px; border: 1px solid rgba(201, 162, 94, 0.55); background: transparent; color: #f3ead9; font-size: 15px; font-weight: 700; cursor: pointer; }
+.hacct-saved { justify-self: start; padding: 0; }
+/* 복구 코드 새로 받기 (HubAccount RenewCode) — 탈퇴 칸과 같은 모양, 색만 금빛 */
+.hacct-leave.hacct-renew { border-color: rgba(201, 162, 94, 0.55); background: rgba(201, 162, 94, 0.06); }
+.hacct-leave.hacct-renew > b { color: #e2b866; }
